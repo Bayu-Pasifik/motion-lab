@@ -1,14 +1,21 @@
 # Motion Lab
 
-Showcase of 20 text effects and 20 motion effects, built with React and Vite. No animation library: everything is CSS keyframes, small React hooks and two canvas demos.
+A catalog of web animation and transition effects: **145 effects, each with a live demo**, performance and mobile notes, and a ready-to-copy prompt for Claude Code. It also contains the 40 original Motion Lab effects (20 text, 20 motion) built with plain CSS keyframes and no animation library.
 
-Etalase 20 efek teks dan 20 efek gerak dengan React dan Vite, tanpa pustaka animasi.
+Katalog efek animasi dan transisi web: **145 efek dengan demo hidup**, catatan performa dan mobile, serta prompt siap salin untuk Claude Code. Termasuk 40 efek Motion Lab asli (20 teks, 20 gerak) yang murni CSS keyframes tanpa library animasi.
 
-**Text:** Typewriter, Fade Up, Blur In, Tracking Expand, Marker Highlight, Word Stagger, Number Count-up, Scramble Decode, RGB Glitch, Letter Flip, Sine Wave, Split Reveal, 3D Extrude, Liquid Fill, Decode Marker, Blur Bounce, Zoom Shake, Strike Rotate, Rise Squiggle, Outline Extrude.
+## Features
 
-**Motion:** Zoom Through, Pop-in, Liquid Transition, Count-up, Particles, Mask Transition, Kinetic Typography, Shape Morph, Parallax, Glitch, Burst, Shape Transition, Typewriter, Motion Trail, Flip, Liquid Motion, Line Draw, Overshoot, Light Sweep, Impact Shake.
+- Search and filters by category, performance (Ringan / Sedang / Berat) and mobile support (OK / Terbatas / Desktop only)
+- One page per effect: live demo, replay button, how to build it, copyable prompt
+- Demos grouped into lazy-loaded chunks, so the first load stays small
+- Libraries: GSAP (+ Flip, Draggable, Inertia), Lenis, React Router; raw WebGL for the image-distortion and RGB-shift demos
+- Heavier library effects (Lottie, Rive, GLTF, R3F particles, fluid cursor, cross-document view transitions) are lightweight simulations and are labelled as such on their page
+- Respects `prefers-reduced-motion`; scroll demos are driven by scrolling inside their own box
 
-Every card has a replay button. Text effects can use your own text. Particles, Parallax and Motion Trail react to the cursor; Burst reacts to clicks. With "reduce motion" enabled in the OS, animations are turned off.
+## Data
+
+`content/katalog-efek-web.md` is the single source of truth. `npm run data` (run automatically by `dev` and `build`) parses its tables into `src/data/effects.json` and indexes the demo registry into `src/demos/ids.json`. To add an effect: add a row to the markdown, add a component to a group file in `src/demos/`, and register it under the effect's id (the slug of its name). The script warns about demo ids that match no effect.
 
 ## Run
 
@@ -20,4 +27,4 @@ npm run build
 
 ## Deploy to GitHub Pages
 
-Push to `main`. In the repository go to Settings, Pages, and set Source to "GitHub Actions". The workflow in `.github/workflows/pages.yml` builds and publishes `dist`. The Vite `base` is relative, so any repository name works.
+Push to `main`. In the repository go to Settings, Pages, and set Source to "GitHub Actions". The workflow in `.github/workflows/pages.yml` builds and publishes `dist`. The Vite `base` is relative and the app uses a hash router, so any repository name works.

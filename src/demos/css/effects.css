@@ -166,7 +166,7 @@
 
 /* 3 liquid transition */
 .m-liquid { position: absolute; inset: 0; background: #312e81; }
-.m-liquid .goo { position: absolute; inset: 0; filter: url(#goo); }
+.m-liquid .goo { position: absolute; inset: 0; filter: url(#ml-goo); }
 .m-liquid .goo i {
   position: absolute; bottom: -50px; width: 90px; height: 90px; border-radius: 50%; background: #22d3ee;
   animation: gooUp 4.4s calc(var(--i) * 0.12s) ease-in-out infinite;

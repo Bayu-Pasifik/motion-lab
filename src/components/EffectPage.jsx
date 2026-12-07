@@ -1,0 +1,119 @@
+import { Component, Suspense, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import {
+  buildPrompt,
+  categoryBySlug,
+  describeMobile,
+  describePerf,
+  effectById,
+  effects,
+} from '../lib.js';
+import { demoFor } from '../demos/index.jsx';
+import { PerfBadge, MobileBadge } from './Badge.jsx';
+
+class DemoBoundary extends Component {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  componentDidCatch(err) { console.error('Demo gagal dimuat', err); }
+  render() {
+    return this.state.failed ? <p className="note center-abs">Demo gagal dimuat. Coba putar ulang atau muat ulang halaman.</p> : this.props.children;
+  }
+}
+
+function CopyButton({ text }) {
+  const [state, setState] = useState('idle');
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setState('done');
+    } catch {
+      setState('fail');
+    }
+    setTimeout(() => setState('idle'), 1800);
+  };
+  return (
+    <button type="button" className="btn" onClick={copy}>
+      {state === 'done' ? 'Tersalin ✓' : state === 'fail' ? 'Gagal menyalin' : 'Salin prompt'}
+    </button>
+  );
+}
+
+export default function EffectPage() {
+  const { id } = useParams();
+  const e = effectById[id];
+  const [run, setRun] = useState(0);
+
+  if (!e) {
+    return (
+      <section className="detail">
+        <p>Efek tidak ditemukan.</p>
+        <Link to="/" className="back">← Semua efek</Link>
+      </section>
+    );
+  }
+
+  const Demo = demoFor(e.id);
+  const i = effects.findIndex((x) => x.id === e.id);
+  const prev = effects[i - 1];
+  const next = effects[i + 1];
+  const prompt = buildPrompt(e);
+
+  return (
+    <article className="detail">
+      <Link to="/" className="back">← Semua efek</Link>
+      <p className="cat">{categoryBySlug[e.category]?.name}</p>
+      <h1>{e.name}</h1>
+      <p className="alias">{e.alias}</p>
+
+      <section className="stage-wrap" aria-label="Demo">
+        {Demo ? (
+          <>
+            <div className="stage">
+              <DemoBoundary key={run}>
+                <Suspense fallback={<p className="note center-abs">Memuat demo…</p>}>
+                  <Demo />
+                </Suspense>
+              </DemoBoundary>
+            </div>
+            <button type="button" className="btn ghost" onClick={() => setRun((n) => n + 1)}>
+              ↻ Putar ulang
+            </button>
+          </>
+        ) : (
+          <div className="stage empty-stage">
+            <p>Demo untuk efek ini belum dibuat.</p>
+            <small>Status di katalog: {e.status}</small>
+          </div>
+        )}
+      </section>
+
+      <dl className="facts">
+        <div>
+          <dt>Cara membuat</dt>
+          <dd>{e.how}</dd>
+        </div>
+        <div>
+          <dt>Performa</dt>
+          <dd><PerfBadge value={e.perf} /> <span>{describePerf(e.perf)}</span></dd>
+        </div>
+        <div>
+          <dt>Mobile</dt>
+          <dd><MobileBadge value={e.mobile} /> <span>{describeMobile(e.mobile)}</span></dd>
+        </div>
+      </dl>
+
+      <section className="prompt">
+        <div className="prompt-head">
+          <h2>Prompt untuk Claude Code</h2>
+          <CopyButton text={prompt} />
+        </div>
+        <pre>{prompt}</pre>
+      </section>
+
+      <nav className="pager" aria-label="Efek lain">
+        {prev ? <Link to={`/efek/${prev.id}`}>← {prev.name}</Link> : <span />}
+        {next ? <Link to={`/efek/${next.id}`}>{next.name} →</Link> : <span />}
+      </nav>
+    </article>
+  );
+}

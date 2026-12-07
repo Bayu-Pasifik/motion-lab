@@ -1,0 +1,1501 @@
+{
+  "categories": [
+    {
+      "number": 1,
+      "name": "Transisi dasar",
+      "slug": "transisi-dasar"
+    },
+    {
+      "number": 2,
+      "name": "Efek berbasis scroll",
+      "slug": "efek-berbasis-scroll"
+    },
+    {
+      "number": 3,
+      "name": "Teks",
+      "slug": "teks"
+    },
+    {
+      "number": 4,
+      "name": "Cursor & interaksi mouse",
+      "slug": "cursor-interaksi-mouse"
+    },
+    {
+      "number": 5,
+      "name": "Cairan, partikel, dan fisika",
+      "slug": "cairan-partikel-dan-fisika"
+    },
+    {
+      "number": 6,
+      "name": "Layout dan komponen",
+      "slug": "layout-dan-komponen"
+    },
+    {
+      "number": 7,
+      "name": "Transisi halaman",
+      "slug": "transisi-halaman"
+    },
+    {
+      "number": 9,
+      "name": "Efek yang belum dibahas",
+      "slug": "efek-yang-belum-dibahas"
+    },
+    {
+      "number": 10,
+      "name": "Teks & gerak CSS murni",
+      "slug": "teks-gerak-css-murni"
+    }
+  ],
+  "effects": [
+    {
+      "id": "fade",
+      "name": "Fade",
+      "alias": "Opacity transition, crossfade",
+      "how": "CSS opacity, Framer Motion, GSAP",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "transisi-dasar"
+    },
+    {
+      "id": "slide",
+      "name": "Slide",
+      "alias": "Translate transition",
+      "how": "translateX/Y, Framer Motion x",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "transisi-dasar"
+    },
+    {
+      "id": "scale-zoom",
+      "name": "Scale / zoom",
+      "alias": "Zoom in/out",
+      "how": "scale + opacity",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "transisi-dasar"
+    },
+    {
+      "id": "blur",
+      "name": "Blur",
+      "alias": "Blur-in, blur-out",
+      "how": "CSS filter: blur()",
+      "perf": "Sedang",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "transisi-dasar"
+    },
+    {
+      "id": "rotate-scale",
+      "name": "Rotate + scale",
+      "alias": "Spin-in",
+      "how": "rotate + scale",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "transisi-dasar"
+    },
+    {
+      "id": "skew-slide",
+      "name": "Skew slide",
+      "alias": "Skewed slide",
+      "how": "translateX + skewX",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "transisi-dasar"
+    },
+    {
+      "id": "flip-3d",
+      "name": "Flip 3D",
+      "alias": "Card flip, rotateY transition",
+      "how": "rotateY + perspective",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "transisi-dasar"
+    },
+    {
+      "id": "curtain-panel-wipe",
+      "name": "Curtain / panel wipe",
+      "alias": "Panel transition, overlay wipe",
+      "how": "Panel fixed menutup layar lalu terbuka",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "transisi-dasar"
+    },
+    {
+      "id": "mask-gradient",
+      "name": "Mask gradient",
+      "alias": "Soft wipe, mask reveal",
+      "how": "CSS mask-image + mask-position",
+      "perf": "Sedang",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "transisi-dasar"
+    },
+    {
+      "id": "crossfade-blend",
+      "name": "Crossfade blend",
+      "alias": "Blend transition",
+      "how": "CSS mix-blend-mode",
+      "perf": "Sedang",
+      "mobile": "OK",
+      "status": "Kode",
+      "category": "transisi-dasar"
+    },
+    {
+      "id": "background-color-transition",
+      "name": "Background color transition",
+      "alias": "Color shift",
+      "how": "Animasi backgroundColor",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "transisi-dasar"
+    },
+    {
+      "id": "morph-svg-path",
+      "name": "Morph SVG path",
+      "alias": "Shape morph",
+      "how": "Animasi atribut d, GSAP MorphSVG",
+      "perf": "Sedang",
+      "mobile": "OK",
+      "status": "Kode",
+      "category": "transisi-dasar"
+    },
+    {
+      "id": "stagger",
+      "name": "Stagger",
+      "alias": "Cascade, muncul berurutan",
+      "how": "GSAP stagger, Framer staggerChildren",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "transisi-dasar"
+    },
+    {
+      "id": "mosaic-grid-transition",
+      "name": "Mosaic grid transition",
+      "alias": "Tile / pixel transition",
+      "how": "GSAP stagger: { grid, from: \"center\" }",
+      "perf": "Sedang",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "transisi-dasar"
+    },
+    {
+      "id": "image-slice-transition",
+      "name": "Image slice transition",
+      "alias": "Blinds, strip transition",
+      "how": "Strip digeser berurutan",
+      "perf": "Sedang",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "transisi-dasar"
+    },
+    {
+      "id": "dissolve-noise",
+      "name": "Dissolve noise",
+      "alias": "Pixel / noise dissolve",
+      "how": "Canvas, atau shader WebGL dengan noise texture",
+      "perf": "Berat",
+      "mobile": "Terbatas",
+      "status": "Demo",
+      "category": "transisi-dasar"
+    },
+    {
+      "id": "circle-reveal",
+      "name": "Circle reveal",
+      "alias": "Expanding circle",
+      "how": "Lingkaran di-scale sampai menutup layar",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "transisi-dasar"
+    },
+    {
+      "id": "split-doors",
+      "name": "Split doors",
+      "alias": "Door reveal, panel reveal",
+      "how": "Dua panel bergeser berlawanan",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "transisi-dasar"
+    },
+    {
+      "id": "scale-down-reveal",
+      "name": "Scale-down reveal",
+      "alias": "Zoom-out + radius",
+      "how": "scale turun + borderRadius naik",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "transisi-dasar"
+    },
+    {
+      "id": "page-peel",
+      "name": "Page peel",
+      "alias": "Page curl, corner peel",
+      "how": "Sudut CSS melipat; buku asli pakai page-flip / turn.js",
+      "perf": "Sedang",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "transisi-dasar"
+    },
+    {
+      "id": "shared-element",
+      "name": "Shared element",
+      "alias": "Hero, FLIP, layoutId",
+      "how": "Framer Motion layoutId, GSAP Flip, View Transitions API",
+      "perf": "Sedang",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "transisi-dasar"
+    },
+    {
+      "id": "view-transitions-api",
+      "name": "View Transitions API",
+      "alias": "Native browser transition",
+      "how": "document.startViewTransition() + ::view-transition-*; cek dukungan browser",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Kode",
+      "category": "transisi-dasar"
+    },
+    {
+      "id": "layered-parallax",
+      "name": "Layered parallax",
+      "alias": "Parallax scrolling",
+      "how": "Layer bergerak berbeda kecepatan, GSAP / useScroll",
+      "perf": "Sedang",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "efek-berbasis-scroll"
+    },
+    {
+      "id": "horizontal-scroll-pinned",
+      "name": "Horizontal scroll (pinned)",
+      "alias": "Pin + scrub",
+      "how": "ScrollTrigger pin + scrub",
+      "perf": "Sedang",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "efek-berbasis-scroll"
+    },
+    {
+      "id": "zoom-through",
+      "name": "Zoom through",
+      "alias": "Infinite zoom",
+      "how": "scale besar + layer berikutnya masuk",
+      "perf": "Sedang",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "efek-berbasis-scroll"
+    },
+    {
+      "id": "z-axis-fly-through",
+      "name": "Z-axis fly-through",
+      "alias": "Depth tunnel, camera fly-through",
+      "how": "preserve-3d + animasi z, atau Three.js",
+      "perf": "Berat",
+      "mobile": "Terbatas",
+      "status": "Demo",
+      "category": "efek-berbasis-scroll"
+    },
+    {
+      "id": "stacking-cards",
+      "name": "Stacking cards",
+      "alias": "Sticky card stack, section stacking",
+      "how": "Kartu / section naik menumpuk, yang lama mengecil",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "efek-berbasis-scroll"
+    },
+    {
+      "id": "sticky-scroll-reveal",
+      "name": "Sticky scroll reveal",
+      "alias": "Sticky storytelling",
+      "how": "Teks tetap, gambar berganti per langkah",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "efek-berbasis-scroll"
+    },
+    {
+      "id": "scrollytelling",
+      "name": "Scrollytelling",
+      "alias": "Scroll narrative",
+      "how": "Pin + langkah dipicu onEnter",
+      "perf": "Sedang",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "efek-berbasis-scroll"
+    },
+    {
+      "id": "scroll-snap",
+      "name": "Scroll snap",
+      "alias": "Fullpage sections",
+      "how": "CSS scroll-snap-type atau ScrollTrigger snap",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "efek-berbasis-scroll"
+    },
+    {
+      "id": "smooth-scroll",
+      "name": "Smooth scroll",
+      "alias": "Inertia scroll",
+      "how": "Lenis, atau GSAP ScrollSmoother; di layar sentuh biarkan scroll native",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "efek-berbasis-scroll"
+    },
+    {
+      "id": "scroll-progress-indicator",
+      "name": "Scroll progress indicator",
+      "alias": "Reading progress",
+      "how": "useScroll, atau ScrollTrigger onUpdate",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "efek-berbasis-scroll"
+    },
+    {
+      "id": "image-sequence-scrubbing",
+      "name": "Image sequence scrubbing",
+      "alias": "Frame sequence scroll",
+      "how": "Frame (WebP) digambar ke <canvas>, indeks dari scroll; kecilkan resolusi dan jumlah frame untuk mobile",
+      "perf": "Berat",
+      "mobile": "Terbatas",
+      "status": "Demo",
+      "category": "efek-berbasis-scroll"
+    },
+    {
+      "id": "video-scrubbing-teks-overlay",
+      "name": "Video scrubbing + teks overlay",
+      "alias": "Scroll-driven video",
+      "how": "video.currentTime dari scroll; video perlu keyframe rapat; iOS tidak andal",
+      "perf": "Berat",
+      "mobile": "Terbatas",
+      "status": "Demo",
+      "category": "efek-berbasis-scroll"
+    },
+    {
+      "id": "svg-path-drawing",
+      "name": "SVG path drawing",
+      "alias": "Line draw",
+      "how": "stroke-dashoffset dari scroll",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "efek-berbasis-scroll"
+    },
+    {
+      "id": "text-on-path",
+      "name": "Text on path",
+      "alias": "Curved text",
+      "how": "SVG <textPath> + startOffset",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "efek-berbasis-scroll"
+    },
+    {
+      "id": "curved-wheel-scroll",
+      "name": "Curved wheel scroll",
+      "alias": "Wheel picker, cylinder scroll",
+      "how": "rotateX + translateY per item",
+      "perf": "Sedang",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "efek-berbasis-scroll"
+    },
+    {
+      "id": "kamera-orbit-3d",
+      "name": "Kamera orbit 3D",
+      "alias": "Orbit camera scroll",
+      "how": "CSS 3D rotateY atau Three.js",
+      "perf": "Sedang",
+      "mobile": "Terbatas",
+      "status": "Demo",
+      "category": "efek-berbasis-scroll"
+    },
+    {
+      "id": "kubus-objek-3d-mengikuti-scroll",
+      "name": "Kubus / objek 3D mengikuti scroll",
+      "alias": "Scroll-driven 3D object",
+      "how": "CSS 3D, atau R3F + Drei ScrollControls",
+      "perf": "Berat",
+      "mobile": "Terbatas",
+      "status": "Demo",
+      "category": "efek-berbasis-scroll"
+    },
+    {
+      "id": "perspective-tilt-reveal",
+      "name": "Perspective tilt reveal",
+      "alias": "3D tilt reveal",
+      "how": "rotateX ke datar + perspective",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "efek-berbasis-scroll"
+    },
+    {
+      "id": "skew-marquee",
+      "name": "Skew marquee",
+      "alias": "Velocity marquee",
+      "how": "skewX dari self.getVelocity()",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "efek-berbasis-scroll"
+    },
+    {
+      "id": "counter",
+      "name": "Counter",
+      "alias": "Number count-up",
+      "how": "Objek proxy + onUpdate",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "efek-berbasis-scroll"
+    },
+    {
+      "id": "text-reveal",
+      "name": "Text reveal",
+      "alias": "Split text reveal",
+      "how": "Per huruf / baris y + overflow: hidden",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks"
+    },
+    {
+      "id": "word-highlight-on-scroll",
+      "name": "Word highlight on scroll",
+      "alias": "Text fill on scroll",
+      "how": "Opacity per kata dengan scrub",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks"
+    },
+    {
+      "id": "text-mask-reveal",
+      "name": "Text mask reveal",
+      "alias": "Text window, background-clip text",
+      "how": "CSS background-clip: text",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks"
+    },
+    {
+      "id": "kinetic-typography",
+      "name": "Kinetic typography",
+      "alias": "Wave text, scroll-driven type",
+      "how": "SplitText + scrub per huruf",
+      "perf": "Sedang",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks"
+    },
+    {
+      "id": "text-scramble",
+      "name": "Text scramble",
+      "alias": "Text decode, hacker text",
+      "how": "GSAP ScrambleTextPlugin atau fungsi manual",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks"
+    },
+    {
+      "id": "glitch-rgb-split",
+      "name": "Glitch RGB split",
+      "alias": "Chromatic aberration",
+      "how": "text-shadow + animasi acak",
+      "perf": "Sedang",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks"
+    },
+    {
+      "id": "split-flap-board",
+      "name": "Split-flap board",
+      "alias": "Flip board, Solari board",
+      "how": "scaleY / rotateX per karakter",
+      "perf": "Sedang",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks"
+    },
+    {
+      "id": "odometer",
+      "name": "Odometer",
+      "alias": "Number roller",
+      "how": "Kolom digit translateY",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks"
+    },
+    {
+      "id": "infinite-marquee",
+      "name": "Infinite marquee",
+      "alias": "Looping ticker",
+      "how": "GSAP horizontalLoop, atau ticker manual",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks"
+    },
+    {
+      "id": "marquee-dua-arah",
+      "name": "Marquee dua arah",
+      "alias": "Direction-reverse marquee",
+      "how": "Kecepatan berbalik saat hover / scroll",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks"
+    },
+    {
+      "id": "magnetic-button",
+      "name": "Magnetic button",
+      "alias": "Magnetic effect",
+      "how": "gsap.quickTo menarik tombol ke kursor",
+      "perf": "Ringan",
+      "mobile": "Desktop only",
+      "status": "Demo",
+      "category": "cursor-interaksi-mouse"
+    },
+    {
+      "id": "cursor-follower",
+      "name": "Cursor follower",
+      "alias": "Custom cursor",
+      "how": "Elemen mengikuti mouse dengan jeda",
+      "perf": "Ringan",
+      "mobile": "Desktop only",
+      "status": "Demo",
+      "category": "cursor-interaksi-mouse"
+    },
+    {
+      "id": "cursor-blend-mode",
+      "name": "Cursor blend mode",
+      "alias": "Difference cursor",
+      "how": "CSS mix-blend-mode: difference",
+      "perf": "Sedang",
+      "mobile": "Desktop only",
+      "status": "Demo",
+      "category": "cursor-interaksi-mouse"
+    },
+    {
+      "id": "spotlight-reveal",
+      "name": "Spotlight reveal",
+      "alias": "Flashlight reveal",
+      "how": "CSS mask-image: radial-gradient + posisi mouse",
+      "perf": "Sedang",
+      "mobile": "Desktop only",
+      "status": "Demo",
+      "category": "cursor-interaksi-mouse"
+    },
+    {
+      "id": "mouse-parallax",
+      "name": "Mouse parallax",
+      "alias": "Cursor parallax, parallax tilt",
+      "how": "Layer bergerak berlawanan mouse; di mobile ganti gyroscope",
+      "perf": "Ringan",
+      "mobile": "Desktop only",
+      "status": "Demo",
+      "category": "cursor-interaksi-mouse"
+    },
+    {
+      "id": "tilt-card-3d",
+      "name": "Tilt card 3D",
+      "alias": "Hover tilt",
+      "how": "rotateX/Y dari posisi mouse",
+      "perf": "Ringan",
+      "mobile": "Desktop only",
+      "status": "Demo",
+      "category": "cursor-interaksi-mouse"
+    },
+    {
+      "id": "image-trail",
+      "name": "Image trail",
+      "alias": "Cursor trail",
+      "how": "Pool elemen muncul lalu memudar",
+      "perf": "Sedang",
+      "mobile": "Desktop only",
+      "status": "Demo",
+      "category": "cursor-interaksi-mouse"
+    },
+    {
+      "id": "hover-preview-list",
+      "name": "Hover preview list",
+      "alias": "Hover image reveal",
+      "how": "Preview mengikuti kursor, berubah per item",
+      "perf": "Ringan",
+      "mobile": "Desktop only",
+      "status": "Demo",
+      "category": "cursor-interaksi-mouse"
+    },
+    {
+      "id": "cursor-magnet-grid",
+      "name": "Cursor magnet grid",
+      "alias": "Attract particles",
+      "how": "Canvas, titik tertarik ke kursor",
+      "perf": "Berat",
+      "mobile": "Desktop only",
+      "status": "Demo",
+      "category": "cursor-interaksi-mouse"
+    },
+    {
+      "id": "dot-grid-repel",
+      "name": "Dot grid repel",
+      "alias": "Interactive dot grid",
+      "how": "Canvas, titik menjauh dari kursor",
+      "perf": "Berat",
+      "mobile": "Desktop only",
+      "status": "Demo",
+      "category": "cursor-interaksi-mouse"
+    },
+    {
+      "id": "elastic-string",
+      "name": "Elastic string",
+      "alias": "Rubber band line",
+      "how": "SVG path Q + GSAP elastic",
+      "perf": "Ringan",
+      "mobile": "Terbatas",
+      "status": "Demo",
+      "category": "cursor-interaksi-mouse"
+    },
+    {
+      "id": "before-after-slider",
+      "name": "Before / after slider",
+      "alias": "Image comparison",
+      "how": "Lebar layer atas diatur pointer",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "cursor-interaksi-mouse"
+    },
+    {
+      "id": "draggable-inertia",
+      "name": "Draggable + inertia",
+      "alias": "Throw physics",
+      "how": "GSAP Draggable + InertiaPlugin, Framer drag",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "cursor-interaksi-mouse"
+    },
+    {
+      "id": "gooey-metaball",
+      "name": "Gooey metaball",
+      "alias": "Liquid blob",
+      "how": "SVG feGaussianBlur + feColorMatrix",
+      "perf": "Berat",
+      "mobile": "Terbatas",
+      "status": "Demo",
+      "category": "cairan-partikel-dan-fisika"
+    },
+    {
+      "id": "liquid-fill-wave",
+      "name": "Liquid fill wave",
+      "alias": "Wave progress",
+      "how": "SVG path sinus yang dianimasikan",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "cairan-partikel-dan-fisika"
+    },
+    {
+      "id": "distorsi-svg",
+      "name": "Distorsi SVG",
+      "alias": "Liquid / ripple distortion",
+      "how": "feTurbulence + feDisplacementMap",
+      "perf": "Berat",
+      "mobile": "Terbatas",
+      "status": "Demo",
+      "category": "cairan-partikel-dan-fisika"
+    },
+    {
+      "id": "particle-burst",
+      "name": "Particle burst",
+      "alias": "Confetti, click burst",
+      "how": "canvas-confetti, atau GSAP manual",
+      "perf": "Sedang",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "cairan-partikel-dan-fisika"
+    },
+    {
+      "id": "ripple-klik",
+      "name": "Ripple klik",
+      "alias": "Ripple effect",
+      "how": "Cincin membesar dan memudar",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "cairan-partikel-dan-fisika"
+    },
+    {
+      "id": "spring-physics",
+      "name": "Spring physics",
+      "alias": "Elastic / spring",
+      "how": "GSAP elastic.out, Framer / React Spring",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "cairan-partikel-dan-fisika"
+    },
+    {
+      "id": "card-flip-3d",
+      "name": "Card flip 3D",
+      "alias": "Flip card",
+      "how": "rotateY + backface-visibility",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "layout-dan-komponen"
+    },
+    {
+      "id": "card-fan",
+      "name": "Card fan",
+      "alias": "Fanned cards",
+      "how": "Rotasi + offset dengan transform-origin di bawah",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "layout-dan-komponen"
+    },
+    {
+      "id": "carousel-cincin-3d",
+      "name": "Carousel cincin 3D",
+      "alias": "Ring / cylinder carousel",
+      "how": "rotateY + translateZ per item",
+      "perf": "Sedang",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "layout-dan-komponen"
+    },
+    {
+      "id": "carousel-fokus-tengah",
+      "name": "Carousel fokus tengah",
+      "alias": "Center-focus / coverflow",
+      "how": "Skala item berdasarkan jarak ke tengah, atau Swiper",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "layout-dan-komponen"
+    },
+    {
+      "id": "expanding-panels",
+      "name": "Expanding panels",
+      "alias": "Accordion gallery",
+      "how": "flex-grow dianimasikan (memicu layout), atau GSAP Flip",
+      "perf": "Sedang",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "layout-dan-komponen"
+    },
+    {
+      "id": "page-transition-curtain",
+      "name": "Page transition (curtain)",
+      "alias": "Route transition",
+      "how": "Panel menutup, halaman berganti, panel terbuka",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "transisi-halaman"
+    },
+    {
+      "id": "route-transition-react",
+      "name": "Route transition React",
+      "alias": "AnimatePresence",
+      "how": "Framer Motion AnimatePresence mode=\"wait\"",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Kode",
+      "category": "transisi-halaman"
+    },
+    {
+      "id": "reveal-saat-masuk-layar",
+      "name": "Reveal saat masuk layar",
+      "alias": "Fade-up on scroll, AOS",
+      "how": "IntersectionObserver, atau ScrollTrigger batch",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Baru",
+      "category": "efek-yang-belum-dibahas"
+    },
+    {
+      "id": "css-scroll-driven-animations",
+      "name": "CSS scroll-driven animations",
+      "alias": "animation-timeline",
+      "how": "CSS native animation-timeline: scroll() / view(); cek dukungan browser, cadangan GSAP",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Baru",
+      "category": "efek-yang-belum-dibahas"
+    },
+    {
+      "id": "preloader-counter-curtain",
+      "name": "Preloader counter + curtain",
+      "alias": "Custom loader",
+      "how": "Angka 0–100 lalu panel terbuka",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Baru",
+      "category": "efek-yang-belum-dibahas"
+    },
+    {
+      "id": "menu-fullscreen-overlay",
+      "name": "Menu fullscreen overlay",
+      "alias": "Hamburger overlay",
+      "how": "Overlay + stagger link",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Baru",
+      "category": "efek-yang-belum-dibahas"
+    },
+    {
+      "id": "sliding-nav-indicator",
+      "name": "Sliding nav indicator",
+      "alias": "Pill / underline nav",
+      "how": "GSAP Flip, atau Framer layoutId",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Baru",
+      "category": "efek-yang-belum-dibahas"
+    },
+    {
+      "id": "custom-cursor-dengan-label",
+      "name": "Custom cursor dengan label",
+      "alias": "\"Drag\" / \"View\" cursor",
+      "how": "quickTo + state per elemen",
+      "perf": "Ringan",
+      "mobile": "Desktop only",
+      "status": "Baru",
+      "category": "efek-yang-belum-dibahas"
+    },
+    {
+      "id": "parallax-gambar-dalam-bingkai",
+      "name": "Parallax gambar dalam bingkai",
+      "alias": "Image parallax in mask",
+      "how": "Gambar lebih tinggi dari bingkai overflow: hidden, y di-scrub",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Baru",
+      "category": "efek-yang-belum-dibahas"
+    },
+    {
+      "id": "split-lines-mask-reveal",
+      "name": "Split lines mask reveal",
+      "alias": "Line-by-line reveal",
+      "how": "SplitText per baris + overflow: hidden",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Baru",
+      "category": "efek-yang-belum-dibahas"
+    },
+    {
+      "id": "typewriter",
+      "name": "Typewriter",
+      "alias": "Typing effect",
+      "how": "Manual atau Typed.js",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Baru",
+      "category": "efek-yang-belum-dibahas"
+    },
+    {
+      "id": "aurora-gradient-mengikuti-kursor",
+      "name": "Aurora / gradient mengikuti kursor",
+      "alias": "Cursor glow",
+      "how": "Radial gradient dengan CSS variable dari mouse",
+      "perf": "Sedang",
+      "mobile": "Desktop only",
+      "status": "Baru",
+      "category": "efek-yang-belum-dibahas"
+    },
+    {
+      "id": "morph-svg-saat-scroll",
+      "name": "Morph SVG saat scroll",
+      "alias": "Shape morph on scroll",
+      "how": "GSAP MorphSVGPlugin",
+      "perf": "Sedang",
+      "mobile": "OK",
+      "status": "Baru",
+      "category": "efek-yang-belum-dibahas"
+    },
+    {
+      "id": "lottie-scroll-driven",
+      "name": "Lottie scroll-driven",
+      "alias": "Lottie scrub",
+      "how": "lottie-web + ScrollTrigger scrub frame",
+      "perf": "Sedang",
+      "mobile": "OK",
+      "status": "Baru",
+      "category": "efek-yang-belum-dibahas"
+    },
+    {
+      "id": "rive-interaktif",
+      "name": "Rive interaktif",
+      "alias": "State machine animation",
+      "how": "@rive-app/react-canvas",
+      "perf": "Sedang",
+      "mobile": "OK",
+      "status": "Baru",
+      "category": "efek-yang-belum-dibahas"
+    },
+    {
+      "id": "kamera-mengikuti-jalur-spline",
+      "name": "Kamera mengikuti jalur spline",
+      "alias": "Camera path",
+      "how": "Three.js CatmullRomCurve3 + progres scroll",
+      "perf": "Berat",
+      "mobile": "Terbatas",
+      "status": "Baru",
+      "category": "efek-yang-belum-dibahas"
+    },
+    {
+      "id": "animasi-gltf-mengikuti-scroll",
+      "name": "Animasi GLTF mengikuti scroll",
+      "alias": "Scroll-driven model animation",
+      "how": "Drei useAnimations + ScrollControls",
+      "perf": "Berat",
+      "mobile": "Terbatas",
+      "status": "Baru",
+      "category": "efek-yang-belum-dibahas"
+    },
+    {
+      "id": "particle-field-3d",
+      "name": "Particle field 3D",
+      "alias": "Points field",
+      "how": "R3F Points, bereaksi pada scroll / mouse",
+      "perf": "Berat",
+      "mobile": "Terbatas",
+      "status": "Baru",
+      "category": "efek-yang-belum-dibahas"
+    },
+    {
+      "id": "distorsi-gambar-webgl",
+      "name": "Distorsi gambar WebGL",
+      "alias": "Hover liquid distortion",
+      "how": "Shader + displacement map (OGL, curtains.js, R3F)",
+      "perf": "Berat",
+      "mobile": "Terbatas",
+      "status": "Baru",
+      "category": "efek-yang-belum-dibahas"
+    },
+    {
+      "id": "rgb-shift-berdasarkan-scroll",
+      "name": "RGB shift berdasarkan scroll",
+      "alias": "Velocity shader",
+      "how": "Post-processing shader",
+      "perf": "Berat",
+      "mobile": "Terbatas",
+      "status": "Baru",
+      "category": "efek-yang-belum-dibahas"
+    },
+    {
+      "id": "fluid-cursor",
+      "name": "Fluid cursor",
+      "alias": "WebGL fluid simulation",
+      "how": "webgl-fluid-simulation",
+      "perf": "Berat",
+      "mobile": "Desktop only",
+      "status": "Baru",
+      "category": "efek-yang-belum-dibahas"
+    },
+    {
+      "id": "parallax-gyroscope",
+      "name": "Parallax gyroscope",
+      "alias": "Device tilt",
+      "how": "DeviceOrientation API (iOS butuh izin)",
+      "perf": "Ringan",
+      "mobile": "Terbatas (hanya mobile)",
+      "status": "Baru",
+      "category": "efek-yang-belum-dibahas"
+    },
+    {
+      "id": "drag-to-reorder",
+      "name": "Drag-to-reorder",
+      "alias": "Sortable list",
+      "how": "dnd-kit, GSAP Draggable",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Baru",
+      "category": "efek-yang-belum-dibahas"
+    },
+    {
+      "id": "shuffle-layout-filter-grid",
+      "name": "Shuffle layout (filter grid)",
+      "alias": "Flip filter",
+      "how": "GSAP Flip",
+      "perf": "Sedang",
+      "mobile": "OK",
+      "status": "Baru",
+      "category": "efek-yang-belum-dibahas"
+    },
+    {
+      "id": "swipe-kartu",
+      "name": "Swipe kartu",
+      "alias": "Tinder-style swipe",
+      "how": "Framer Motion drag + rotate",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Baru",
+      "category": "efek-yang-belum-dibahas"
+    },
+    {
+      "id": "skeleton-shimmer",
+      "name": "Skeleton shimmer",
+      "alias": "Loading placeholder",
+      "how": "CSS animasi",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Baru",
+      "category": "efek-yang-belum-dibahas"
+    },
+    {
+      "id": "infinite-drag-carousel",
+      "name": "Infinite drag carousel",
+      "alias": "Draggable marquee",
+      "how": "GSAP Draggable + loop",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Baru",
+      "category": "efek-yang-belum-dibahas"
+    },
+    {
+      "id": "glass-blur-transition",
+      "name": "Glass blur transition",
+      "alias": "Backdrop blur",
+      "how": "CSS backdrop-filter dianimasikan",
+      "perf": "Berat",
+      "mobile": "Terbatas",
+      "status": "Baru",
+      "category": "efek-yang-belum-dibahas"
+    },
+    {
+      "id": "cross-document-view-transitions",
+      "name": "Cross-document View Transitions",
+      "alias": "MPA transition",
+      "how": "CSS @view-transition; cek dukungan browser",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Baru",
+      "category": "efek-yang-belum-dibahas"
+    },
+    {
+      "id": "typewriter-teks",
+      "name": "Typewriter teks",
+      "alias": "Typing, mesin tik",
+      "how": "CSS caret + state React per huruf",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks-gerak-css-murni"
+    },
+    {
+      "id": "fade-up",
+      "name": "Fade Up",
+      "alias": "Fade-in naik",
+      "how": "CSS keyframes opacity + translateY",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks-gerak-css-murni"
+    },
+    {
+      "id": "blur-in",
+      "name": "Blur In",
+      "alias": "Fokus datang",
+      "how": "CSS keyframes filter: blur()",
+      "perf": "Sedang",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks-gerak-css-murni"
+    },
+    {
+      "id": "tracking-expand",
+      "name": "Tracking Expand",
+      "alias": "Letter-spacing melebar",
+      "how": "CSS keyframes letter-spacing",
+      "perf": "Sedang",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks-gerak-css-murni"
+    },
+    {
+      "id": "marker-highlight",
+      "name": "Marker Highlight",
+      "alias": "Stabilo",
+      "how": "background-size gradien dianimasikan",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks-gerak-css-murni"
+    },
+    {
+      "id": "word-stagger",
+      "name": "Word Stagger",
+      "alias": "Kata demi kata",
+      "how": "Span per kata + animation-delay dari --i",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks-gerak-css-murni"
+    },
+    {
+      "id": "number-count-up",
+      "name": "Number Count-up",
+      "alias": "Hitung naik teks",
+      "how": "Hook React + requestAnimationFrame",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks-gerak-css-murni"
+    },
+    {
+      "id": "scramble-decode",
+      "name": "Scramble Decode",
+      "alias": "Decode acak ke teks",
+      "how": "Hook React mengganti huruf acak",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks-gerak-css-murni"
+    },
+    {
+      "id": "rgb-glitch",
+      "name": "RGB Glitch",
+      "alias": "Chromatic glitch",
+      "how": "Pseudo-element ::before/::after + clip-path",
+      "perf": "Sedang",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks-gerak-css-murni"
+    },
+    {
+      "id": "letter-flip",
+      "name": "Letter Flip",
+      "alias": "Balik huruf",
+      "how": "rotateX per huruf dengan delay",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks-gerak-css-murni"
+    },
+    {
+      "id": "sine-wave",
+      "name": "Sine Wave",
+      "alias": "Teks bergelombang",
+      "how": "translateY per huruf dengan fase berbeda",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks-gerak-css-murni"
+    },
+    {
+      "id": "split-reveal",
+      "name": "Split Reveal",
+      "alias": "Teks terbelah",
+      "how": "Dua salinan teks dengan clip-path berlawanan",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks-gerak-css-murni"
+    },
+    {
+      "id": "3d-extrude",
+      "name": "3D Extrude",
+      "alias": "Teks tebal 3D",
+      "how": "text-shadow berlapis dianimasikan",
+      "perf": "Sedang",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks-gerak-css-murni"
+    },
+    {
+      "id": "liquid-fill",
+      "name": "Liquid Fill",
+      "alias": "Teks terisi",
+      "how": "background-clip: text + background-size",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks-gerak-css-murni"
+    },
+    {
+      "id": "decode-marker",
+      "name": "Decode Marker",
+      "alias": "Stabilo + decode",
+      "how": "Scramble digabung marker highlight",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks-gerak-css-murni"
+    },
+    {
+      "id": "blur-bounce",
+      "name": "Blur Bounce",
+      "alias": "Memantul + blur",
+      "how": "translateY bounce + filter: blur() per huruf",
+      "perf": "Sedang",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks-gerak-css-murni"
+    },
+    {
+      "id": "zoom-shake",
+      "name": "Zoom Shake",
+      "alias": "Zoom + getar",
+      "how": "scale + translate keyframes beruntun",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks-gerak-css-murni"
+    },
+    {
+      "id": "strike-rotate",
+      "name": "Strike Rotate",
+      "alias": "Coret lalu ganti",
+      "how": "Dua teks bertukar dengan rotateX dan garis coret",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks-gerak-css-murni"
+    },
+    {
+      "id": "rise-squiggle",
+      "name": "Rise Squiggle",
+      "alias": "Naik + garis bergelombang",
+      "how": "translateY + SVG / clip-path squiggle",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks-gerak-css-murni"
+    },
+    {
+      "id": "outline-extrude",
+      "name": "Outline Extrude",
+      "alias": "Outline tebal 3D",
+      "how": "-webkit-text-stroke + text-shadow berlapis",
+      "perf": "Sedang",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks-gerak-css-murni"
+    },
+    {
+      "id": "zoom-through-css",
+      "name": "Zoom Through CSS",
+      "alias": "Zoom menembus",
+      "how": "scale besar + rotate + opacity keyframes",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks-gerak-css-murni"
+    },
+    {
+      "id": "pop-in",
+      "name": "Pop-in",
+      "alias": "Muncul memantul",
+      "how": "scale dengan overshoot (cubic-bezier)",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks-gerak-css-murni"
+    },
+    {
+      "id": "liquid-transition",
+      "name": "Liquid Transition",
+      "alias": "Blob cair naik",
+      "how": "Filter SVG gooey + translateY / scale",
+      "perf": "Berat",
+      "mobile": "Terbatas",
+      "status": "Demo",
+      "category": "teks-gerak-css-murni"
+    },
+    {
+      "id": "count-up",
+      "name": "Count-up",
+      "alias": "Statistik melingkar",
+      "how": "SVG stroke-dashoffset + hook angka",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks-gerak-css-murni"
+    },
+    {
+      "id": "particles",
+      "name": "Particles",
+      "alias": "Partikel mengikuti kursor",
+      "how": "<canvas> 2D + posisi pointer",
+      "perf": "Sedang",
+      "mobile": "Terbatas",
+      "status": "Demo",
+      "category": "teks-gerak-css-murni"
+    },
+    {
+      "id": "mask-transition",
+      "name": "Mask Transition",
+      "alias": "Circle mask reveal",
+      "how": "clip-path: circle() dianimasikan",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks-gerak-css-murni"
+    },
+    {
+      "id": "kinetic-typography-css",
+      "name": "Kinetic Typography CSS",
+      "alias": "Teks kinetik",
+      "how": "transform keyframes berbeda per kata",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks-gerak-css-murni"
+    },
+    {
+      "id": "shape-morph",
+      "name": "Shape Morph",
+      "alias": "Bentuk berubah",
+      "how": "clip-path: polygon() diinterpolasi lewat variabel CSS",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks-gerak-css-murni"
+    },
+    {
+      "id": "parallax",
+      "name": "Parallax",
+      "alias": "Parallax kursor",
+      "how": "Layer bergerak berbeda mengikuti pointer",
+      "perf": "Ringan",
+      "mobile": "Terbatas",
+      "status": "Demo",
+      "category": "teks-gerak-css-murni"
+    },
+    {
+      "id": "glitch",
+      "name": "Glitch",
+      "alias": "Glitch + scanline",
+      "how": "filter: hue-rotate() + garis pindai CSS",
+      "perf": "Sedang",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks-gerak-css-murni"
+    },
+    {
+      "id": "burst",
+      "name": "Burst",
+      "alias": "Ledakan klik",
+      "how": "Elemen berputar radial + scaleY keyframes",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks-gerak-css-murni"
+    },
+    {
+      "id": "shape-transition",
+      "name": "Shape Transition",
+      "alias": "Grid bentuk",
+      "how": "Tile scale + rotate bergiliran",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks-gerak-css-murni"
+    },
+    {
+      "id": "typewriter-terminal",
+      "name": "Typewriter terminal",
+      "alias": "Terminal mengetik",
+      "how": "Baris perintah muncul berurutan + caret",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks-gerak-css-murni"
+    },
+    {
+      "id": "motion-trail",
+      "name": "Motion Trail",
+      "alias": "Jejak gerak",
+      "how": "<canvas> 2D, jejak memudar mengikuti pointer",
+      "perf": "Sedang",
+      "mobile": "Terbatas",
+      "status": "Demo",
+      "category": "teks-gerak-css-murni"
+    },
+    {
+      "id": "flip",
+      "name": "Flip",
+      "alias": "Kartu berputar",
+      "how": "rotateY + backface-visibility",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks-gerak-css-murni"
+    },
+    {
+      "id": "liquid-motion",
+      "name": "Liquid Motion",
+      "alias": "Blob bergerak",
+      "how": "Filter SVG gooey + keyframes posisi",
+      "perf": "Berat",
+      "mobile": "Terbatas",
+      "status": "Demo",
+      "category": "teks-gerak-css-murni"
+    },
+    {
+      "id": "line-draw",
+      "name": "Line Draw",
+      "alias": "Garis digambar",
+      "how": "SVG stroke-dashoffset keyframes",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks-gerak-css-murni"
+    },
+    {
+      "id": "overshoot",
+      "name": "Overshoot",
+      "alias": "Melampaui lalu kembali",
+      "how": "cubic-bezier overshoot pada transform",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks-gerak-css-murni"
+    },
+    {
+      "id": "light-sweep",
+      "name": "Light Sweep",
+      "alias": "Kilau menyapu",
+      "how": "Pseudo-element miring digeser translateX",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks-gerak-css-murni"
+    },
+    {
+      "id": "impact-shake",
+      "name": "Impact Shake",
+      "alias": "Benturan + getar",
+      "how": "Bola jatuh, gelombang kejut, getar layar",
+      "perf": "Ringan",
+      "mobile": "OK",
+      "status": "Demo",
+      "category": "teks-gerak-css-murni"
+    }
+  ]
+}
