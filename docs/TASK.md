@@ -7,8 +7,8 @@ Format: `[ ]` belum, `[x]` selesai. Kode F mengacu ke kebutuhan di PRD §7. Esti
 
 ## Fase 0: Persiapan (± 2 jam)
 
-- [ ] **T0.1** Pasang `hyperframes` sebagai `devDependency` dengan versi terkunci. Jalankan `npx hyperframes doctor` dan pastikan lolos (Node 22.19+, FFmpeg, Chrome).
-- [ ] **T0.2** Buat branch `feat/video`.
+- [x] **T0.1** Pasang `hyperframes` sebagai `devDependency` dengan versi terkunci. Jalankan `npx hyperframes doctor` dan pastikan lolos (Node 22.19+, FFmpeg, Chrome).
+- [x] **T0.2** Buat branch `feat/video`.
 - [ ] **T0.3** Tambah ke `.gitignore`: `video/.renders/`, `video/renders/`.
 - [ ] **T0.4** Jawab pertanyaan terbuka PRD §12 (watermark, 1080p unduhan, posisi showreel).
 
