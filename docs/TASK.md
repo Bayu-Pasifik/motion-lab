@@ -28,7 +28,7 @@ Selesai bila: `fade.mp4` terlihat sama dengan desain §5.2 dan `npx hyperframes 
 - [x] **T2.1** Buat `scripts/render-videos.mjs`: lint, render per komposisi, optimasi FFmpeg (720p, CRF 28, `yuv420p`, `+faststart`, tanpa audio), poster JPG detik 2,5.
 - [x] **T2.2** Tambah cache hash (`video/.render-cache.json`) dan opsi `--only`, `--draft`, `--force`.
 - [x] **T2.3** Cek ukuran: peringatan > 1,5 MB, gagal > 4 MB.
-- [ ] **T2.4** Tambah script `"video": "node scripts/render-videos.mjs"` ke `package.json`.
+- [x] **T2.4** Tambah script `"video": "node scripts/render-videos.mjs"` ke `package.json`.
 - [ ] **T2.5** Perluas `scripts/build-data.mjs`: pindai `public/videos/*.mp4`, baca durasi dengan `ffprobe` (fallback: nilai `data-duration` dari komposisi bila `ffprobe` tidak ada, misalnya di CI), tulis `src/data/videos.json`.
 - [ ] **T2.6** Peringatan di `build-data.mjs`: video tanpa efek yang cocok, dan komposisi yang belum dirender.
 
