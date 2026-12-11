@@ -5,7 +5,7 @@ import { useGSAP } from '@gsap/react';
 import { categories, effects, PERF, MOBILE, mobileKey, prefersReducedMotion } from '../lib.js';
 import { hasDemo } from '../demos/index.jsx';
 import { PerfBadge, MobileBadge } from './Badge.jsx';
-import { hasVideo } from '../video/index.js';
+import { hasVideo, videoList } from '../video/index.js';
 
 gsap.registerPlugin(useGSAP);
 
@@ -89,6 +89,7 @@ export default function Home() {
           <div><dt>Efek</dt><dd>{effects.length}</dd></div>
           <div><dt>Kategori</dt><dd>{categories.length}</dd></div>
           <div><dt>Demo hidup</dt><dd>{demoCount}</dd></div>
+          <div><dt>Video</dt><dd>{videoList.length}</dd></div>
         </dl>
       </section>
 

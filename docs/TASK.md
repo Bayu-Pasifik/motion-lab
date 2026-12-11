@@ -51,7 +51,7 @@ Selesai bila: halaman `#/efek/fade` bisa berpindah tab, video diputar, source bi
 
 - [x] **T4.1** Badge "▶" di kartu (dengan teks `sr-only` "ada video").
 - [x] **T4.2** Chip filter "Ada video" di grup "Lainnya" (nama grup yang sudah ada), digabung dengan logika filter yang ada; masuk ke `reset()`.
-- [ ] **T4.3** Statistik hero: tambah jumlah video.
+- [x] **T4.3** Statistik hero: tambah jumlah video.
 
 ## Fase 5: Konten 11 efek lainnya (± 16 jam)
 
