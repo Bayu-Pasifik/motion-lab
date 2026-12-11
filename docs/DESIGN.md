@@ -182,7 +182,7 @@ Semua efek Motion Lab dalam bentuk video. Klik untuk detail.
 - 1920×1080, 30 fps (default HyperFrames), diturunkan ke 1280×720 untuk web.
 - Safe area: 96 px dari tiap tepi; tidak ada teks penting di luar area ini.
 - Latar `#0e0e10`, panel `#17171a`, garis `#2a2a30`, teks `#f1f1f3`, aksen `#e8ff59`.
-- Font: `system-ui` tidak konsisten antar mesin render, jadi komposisi memakai **Inter** (file `woff2` lokal di `video/shared/fonts/`) supaya render deterministik.
+- Font: `system-ui` tidak konsisten antar mesin render, jadi komposisi memakai **Inter** dan **JetBrains Mono** (file `woff2` lokal di `video/shared/fonts/`) supaya render deterministik.
 
 ### 5.2 Struktur waktu (6 detik)
 

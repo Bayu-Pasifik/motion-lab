@@ -2,46 +2,46 @@
   {
     "id": "fade",
     "duration": 6,
-    "bytes": 51957,
+    "bytes": 52004,
     "width": 1280,
     "height": 720,
     "poster": true,
-    "v": "6d035552"
+    "v": "3d21f31b"
   },
   {
     "id": "flip-3d",
     "duration": 6,
-    "bytes": 99487,
+    "bytes": 100873,
     "width": 1280,
     "height": 720,
     "poster": true,
-    "v": "83081efa"
+    "v": "bbed74d3"
   },
   {
     "id": "kinetic-typography",
     "duration": 6,
-    "bytes": 170116,
+    "bytes": 169979,
     "width": 1280,
     "height": 720,
     "poster": true,
-    "v": "5a494db4"
+    "v": "beb0ba00"
   },
   {
     "id": "number-count-up",
     "duration": 6,
-    "bytes": 78540,
+    "bytes": 78708,
     "width": 1280,
     "height": 720,
     "poster": true,
-    "v": "a3bdd9a3"
+    "v": "3bfbe1d8"
   },
   {
     "id": "text-scramble",
     "duration": 6,
-    "bytes": 89741,
+    "bytes": 95093,
     "width": 1280,
     "height": 720,
     "poster": true,
-    "v": "f5b32206"
+    "v": "2170d495"
   }
 ]
