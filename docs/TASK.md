@@ -73,7 +73,7 @@ Selesai bila: 12 video ada, total `public/videos` ≤ 25 MB, tiap video ≤ 4 MB
 
 ## Fase 6: P1 (± 8 jam) · F9 – F12
 
-- [ ] **T6.1** `useInViewPlayback` (IntersectionObserver, maksimal 4 video aktif).
+- [x] **T6.1** `useInViewPlayback` (IntersectionObserver, maksimal 4 video aktif).
 - [ ] **T6.2** Route `/video` + `VideoGallery.jsx`; tautan di header `Katalog · Video (n)`.
 - [ ] **T6.3** `buildVideoPrompt(e)` di `src/lib.js` + blok prompt kedua di halaman efek.
 - [ ] **T6.4** Default tab Video untuk efek "Desktop only" di `(hover: none)`.
