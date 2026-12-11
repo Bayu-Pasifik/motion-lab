@@ -69,7 +69,7 @@ Setiap efek yang punya video akan menampilkan:
   - Poster JPG dari frame yang mewakili efek.
   - Output ke `public/videos/<id>.mp4` dan `public/videos/<id>.jpg`.
   - Opsi `--only <id>` dan `--draft`.
-- **F4. Manifest.** `npm run data` juga menulis `src/data/videos.json` berisi `id`, `duration`, `bytes`, `width`, `height`, `updated`. Script memberi peringatan untuk video yang id-nya tidak cocok dengan efek mana pun, dan untuk komposisi yang belum dirender.
+- **F4. Manifest.** `npm run data` juga menulis `src/data/videos.json` berisi `id`, `duration`, `bytes`, `width`, `height`, `poster`, `v` (potongan hash render untuk cache-busting). Script memberi peringatan untuk video yang id-nya tidak cocok dengan efek mana pun, dan untuk komposisi yang belum dirender.
 - **F5. Halaman efek.** Panggung (stage) punya tab "Demo hidup" dan "Video" bila video tersedia. Ada tombol unduh MP4 dan ukurannya.
 - **F6. Source viewer.** Panel "Source komposisi" yang bisa dibuka-tutup, dengan tombol salin. Source dimuat lazy (`import.meta.glob` + `?raw`).
 - **F7. Penanda dan filter.** Badge "Video" di kartu; chip filter "Ada video" di beranda.

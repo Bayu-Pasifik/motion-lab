@@ -1,6 +1,6 @@
 // Parse content/katalog-efek-web.md into src/data/effects.json.
 // The markdown file stays the single source of truth for the catalog.
-import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, mkdirSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -92,3 +92,46 @@ for (const f of readdirSync(demosDir).filter((n) => n.endsWith('.jsx') && n !== 
 writeFileSync(join(demosDir, 'ids.json'), JSON.stringify(ids, null, 2));
 const total = Object.values(ids).flat().length;
 console.log(`ids.json: ${total} demos in ${Object.keys(ids).length} groups; ${effects.length - total} effects without demo`);
+
+// ---- video manifest (public/videos/<id>.mp4 rendered from video/compositions/<id>.html) ----
+// Read from the files themselves instead of ffprobe so the build needs no FFmpeg (CI) and
+// gives the same output on every machine: duration and size come from the composition root,
+// the web encode is always scaled to 1280 px wide (scripts/render-videos.mjs).
+const videoOut = join(root, 'public', 'videos');
+const compDir = join(root, 'video', 'compositions');
+const cachePath = join(root, 'video', '.render-cache.json');
+const renderCache = existsSync(cachePath) ? JSON.parse(readFileSync(cachePath, 'utf8')) : {};
+const listIds = (dir, ext) =>
+  existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(ext)).map((f) => f.slice(0, -ext.length)).sort() : [];
+const rendered = listIds(videoOut, '.mp4');
+const compositions = listIds(compDir, '.html');
+const WEB_WIDTH = 1280;
+
+const videos = [];
+for (const id of rendered) {
+  if (!known.has(id)) console.warn(`WARN public/videos/${id}.mp4 has no matching effect`);
+  if (!compositions.includes(id)) {
+    console.warn(`WARN public/videos/${id}.mp4 has no composition in video/compositions/`);
+    continue;
+  }
+  const html = readFileSync(join(compDir, `${id}.html`), 'utf8');
+  const rootTag = html.match(/<[^>]*data-composition-id="[^"]+"[^>]*>/)?.[0] ?? '';
+  const attr = (name, fallback) => Number(rootTag.match(new RegExp(`${name}="([\\d.]+)"`))?.[1] ?? fallback);
+  const w = attr('data-width', 1920);
+  const h = attr('data-height', 1080);
+  videos.push({
+    id,
+    duration: attr('data-duration', 0),
+    bytes: statSync(join(videoOut, `${id}.mp4`)).size,
+    width: WEB_WIDTH,
+    height: Math.round((WEB_WIDTH * h) / w / 2) * 2,
+    poster: existsSync(join(videoOut, `${id}.jpg`)),
+    v: (renderCache[id] ?? '').slice(0, 8), // cache-busting query, changes when the video is re-rendered
+  });
+}
+for (const id of compositions) {
+  if (!rendered.includes(id)) console.warn(`WARN video/compositions/${id}.html is not rendered yet (npm run video)`);
+}
+writeFileSync(join(root, 'src', 'data', 'videos.json'), JSON.stringify(videos, null, 2));
+const totalMb = (videos.reduce((s, v) => s + v.bytes, 0) / 1024 / 1024).toFixed(2);
+console.log(`videos.json: ${videos.length} videos, ${totalMb} MB`);

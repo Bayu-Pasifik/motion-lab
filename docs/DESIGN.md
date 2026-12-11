@@ -50,7 +50,7 @@ video/compositions/<id>.html
         │  npm run video  (hyperframes render -c ... + ffmpeg)
         ▼
 public/videos/<id>.mp4 + <id>.jpg
-        │  npm run data   (ffprobe / fs.stat)
+        │  npm run data   (atribut root komposisi + fs.stat)
         ▼
 src/data/videos.json ──► hasVideo(id) ──► badge, filter, tab
 video/compositions/*.html ──► import.meta.glob(?raw, lazy) ──► SourceViewer

@@ -29,8 +29,8 @@ Selesai bila: `fade.mp4` terlihat sama dengan desain §5.2 dan `npx hyperframes 
 - [x] **T2.2** Tambah cache hash (`video/.render-cache.json`) dan opsi `--only`, `--draft`, `--force`.
 - [x] **T2.3** Cek ukuran: peringatan > 1,5 MB, gagal > 4 MB.
 - [x] **T2.4** Tambah script `"video": "node scripts/render-videos.mjs"` ke `package.json`.
-- [ ] **T2.5** Perluas `scripts/build-data.mjs`: pindai `public/videos/*.mp4`, baca durasi dengan `ffprobe` (fallback: nilai `data-duration` dari komposisi bila `ffprobe` tidak ada, misalnya di CI), tulis `src/data/videos.json`.
-- [ ] **T2.6** Peringatan di `build-data.mjs`: video tanpa efek yang cocok, dan komposisi yang belum dirender.
+- [x] **T2.5** Perluas `scripts/build-data.mjs`: pindai `public/videos/*.mp4`, tulis `src/data/videos.json`. Diubah dari rencana: tidak memakai `ffprobe`. Durasi dan rasio dibaca dari root komposisi (`data-duration`, `data-width`, `data-height`), jadi build di CI tidak butuh FFmpeg dan hasilnya sama di semua mesin.
+- [x] **T2.6** Peringatan di `build-data.mjs`: video tanpa efek yang cocok, dan komposisi yang belum dirender.
 
 Selesai bila: `npm run video && npm run build` menghasilkan `dist/videos/fade.mp4` dan `videos.json` berisi entri `fade`. Build CI tetap jalan tanpa HyperFrames.
 
