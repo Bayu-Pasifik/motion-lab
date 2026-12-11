@@ -133,8 +133,10 @@ Dipilih supaya mewakili semua kategori dan memprioritaskan efek yang sulit dicob
 | CLI HyperFrames berubah | Script render rusak | Kunci versi `hyperframes` di `devDependencies`; jalankan `npx hyperframes doctor` di awal script |
 | Video autoplay menguras baterai di galeri | Keluhan pengguna HP | Putar hanya yang terlihat, maksimal 4 |
 
-## 12. Pertanyaan terbuka
+## 12. Keputusan (sebelumnya pertanyaan terbuka)
 
-1. Perlukah watermark "Motion/Lab" di pojok video, atau cukup di end card?
-2. Apakah 720p cukup, atau sediakan juga 1080p untuk diunduh (ukuran dua kali lipat)?
-3. Showreel di hero beranda (F12): apakah menggantikan animasi teks hero yang sekarang, atau ditaruh di bawahnya?
+Diputuskan 2026-12-11 sebagai default; bisa diubah nanti.
+
+1. **Watermark:** tidak ada watermark di pojok. Nama "Motion/Lab" cukup tampil di end card.
+2. **Resolusi:** hanya 720p, baik untuk diputar maupun diunduh. Master 1080p disimpan lokal di `video/.renders/` dan tidak di-commit.
+3. **Showreel:** ditaruh di bawah hero beranda. Animasi teks hero yang sekarang tetap dipakai.
