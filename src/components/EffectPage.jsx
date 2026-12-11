@@ -146,7 +146,7 @@ export default function EffectPage() {
       <section className="prompt prompt-video">
         <div className="prompt-head">
           <h2>Prompt versi video (HyperFrames)</h2>
-          <CopyButton text={videoPrompt} />
+          <CopyButton text={videoPrompt} label="Salin prompt video" />
         </div>
         <pre>{videoPrompt}</pre>
       </section>
