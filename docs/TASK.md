@@ -77,7 +77,7 @@ Selesai bila: 12 video ada, total `public/videos` ≤ 25 MB, tiap video ≤ 4 MB
 - [x] **T6.2** Route `/video` + `VideoGallery.jsx`; tautan di header `Katalog · Video (n)`.
 - [x] **T6.3** `buildVideoPrompt(e)` di `src/lib.js` + blok prompt kedua di halaman efek.
 - [x] **T6.4** Default tab Video untuk efek "Desktop only" di `(hover: none)`.
-- [ ] **T6.5** Showreel `video/index.html` (± 30 detik, potongan dari 12 efek) dan penempatannya di beranda sesuai keputusan T0.4.
+- [x] **T6.5** Showreel `video/index.html` (± 30 detik, potongan dari 12 efek) dan penempatannya di beranda sesuai keputusan T0.4.
 
 ## Fase 7: QA dan rilis (± 4 jam)
 

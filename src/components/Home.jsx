@@ -6,6 +6,7 @@ import { categories, effects, PERF, MOBILE, mobileKey, prefersReducedMotion } fr
 import { hasDemo } from '../demos/index.jsx';
 import { PerfBadge, MobileBadge } from './Badge.jsx';
 import { hasVideo, videoList } from '../video/index.js';
+import Showreel from '../video/Showreel.jsx';
 
 gsap.registerPlugin(useGSAP);
 
@@ -92,6 +93,8 @@ export default function Home() {
           <div><dt>Video</dt><dd>{videoList.length}</dd></div>
         </dl>
       </section>
+
+      <Showreel />
 
       <section className="filters" aria-label="Filter">
         <label className="search">

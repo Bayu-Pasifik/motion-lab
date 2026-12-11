@@ -1,4 +1,5 @@
 import videos from '../data/videos.json';
+import reel from '../data/showreel.json';
 
 // Paths are relative: the site is served from any sub-path (base './') and the
 // HashRouter keeps the document at the site root, so "videos/x.mp4" always resolves.
@@ -30,4 +31,11 @@ const sources = import.meta.glob('/video/compositions/*.html', { query: '?raw', 
 export const loadSource = (id) => {
   const load = sources[`/video/compositions/${id}.html`];
   return load ? load() : Promise.reject(new Error(`No composition for "${id}"`));
+};
+
+// The showreel (video/index.html), or null when it has not been rendered.
+export const showreel = reel && {
+  ...reel,
+  src: `videos/showreel.mp4${reel.v ? `?v=${reel.v}` : ''}`,
+  poster: reel.poster ? `videos/showreel.jpg${reel.v ? `?v=${reel.v}` : ''}` : undefined,
 };
