@@ -41,7 +41,7 @@ Selesai bila: `npm run video && npm run build` menghasilkan `dist/videos/fade.mp
 - [x] **T3.3** Buat `VideoPlayer.jsx`: poster, `muted playsInline loop`, `preload="metadata"`, status memuat/gagal, reduced motion (tanpa autoplay).
 - [x] **T3.4** Buat `StageTabs` dengan pola ARIA tabs (panah, Home/End).
 - [x] **T3.5** Integrasikan ke `EffectPage.jsx`: tab hanya muncul bila ada video; state tab di query `?v=video`; tombol "Putar ulang" berfungsi di kedua tab.
-- [ ] **T3.6** Tombol "Unduh MP4" dengan ukuran file dan durasi (`download` attribute).
+- [x] **T3.6** Tombol "Unduh MP4" dengan ukuran file dan durasi (`download` attribute).
 - [ ] **T3.7** `SourceViewer.jsx`: `<details>` tertutup, muat source saat pertama dibuka, tombol salin.
 - [ ] **T3.8** Gaya baru di `styles.css` memakai token yang ada; `aspect-ratio: 16/9` pada stage video.
 

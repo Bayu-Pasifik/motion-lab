@@ -13,7 +13,7 @@ import { PerfBadge, MobileBadge } from './Badge.jsx';
 import CopyButton from './CopyButton.jsx';
 import StageTabs from '../video/StageTabs.jsx';
 import VideoPlayer from '../video/VideoPlayer.jsx';
-import { hasVideo } from '../video/index.js';
+import { formatBytes, formatDuration, hasVideo, videoFor } from '../video/index.js';
 
 class DemoBoundary extends Component {
   state = { failed: false };
@@ -41,6 +41,7 @@ export default function EffectPage() {
 
   const Demo = demoFor(e.id);
   const withVideo = hasVideo(e.id);
+  const video = videoFor(e.id);
   const tab = withVideo && params.get('v') === 'video' ? 'video' : 'live';
   const setTab = (t) => {
     const next = new URLSearchParams(params);
@@ -99,6 +100,11 @@ export default function EffectPage() {
             <button type="button" className="btn ghost" onClick={() => setRun((n) => n + 1)}>
               ↻ Putar ulang
             </button>
+            {tab === 'video' && (
+              <a className="btn ghost" href={video.src} download={video.download}>
+                ⤓ Unduh MP4 <span className="muted">· {formatBytes(video.bytes)} · {formatDuration(video.duration)}</span>
+              </a>
+            )}
           </div>
         )}
       </section>
