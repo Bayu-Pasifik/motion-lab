@@ -1,0 +1,142 @@
+/*
+ * Shared frame for every Motion Lab video: title card, scene, end card,
+ * a simple browser window for scroll effects, and a fake cursor.
+ * Animation lives in helpers.js; this file only sets the resting layout.
+ */
+
+/* ---- layers ---------------------------------------------------------- */
+.title-card,
+.scene,
+.end-card {
+  position: absolute;
+  inset: 0;
+}
+
+/* Safe area: nothing important outside 96px from each edge. */
+.scene {
+  padding: var(--safe);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---- title card (0 - 0.8 s) ------------------------------------------ */
+.title-card {
+  padding: var(--safe);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  z-index: 3;
+  pointer-events: none;
+}
+.title-card .cat {
+  color: var(--muted);
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.title-card h1 {
+  font-size: 150px;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+/* Mask so lines can slide in from below. */
+.title-card .mask { overflow: hidden; padding-bottom: 0.08em; }
+.title-card .mask > * { display: block; }
+
+/* ---- end card (last 0.8 s) ------------------------------------------- */
+.end-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  z-index: 3;
+  opacity: 0;
+  pointer-events: none;
+}
+.end-card .brand {
+  font-size: 96px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.end-card .brand span { color: var(--accent); margin: 0 6px; }
+.end-card .id {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 28px;
+}
+
+/* ---- browser window (scroll effects) --------------------------------- */
+.browser {
+  width: 1440px;
+  height: 840px;
+  border-radius: var(--radius);
+  background: var(--panel);
+  border: 2px solid var(--line);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.browser-bar {
+  flex: 0 0 56px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 24px;
+  border-bottom: 2px solid var(--line);
+}
+.browser-bar i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--line);
+}
+.browser-bar .url {
+  margin-left: 20px;
+  flex: 0 1 520px;
+  height: 30px;
+  border-radius: 15px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 30px;
+  padding: 0 16px;
+}
+/* The view clips; its first child is what fakeScroll() translates. */
+.browser-view {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ---- fake cursor ----------------------------------------------------- */
+.fake-cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 44px;
+  height: 44px;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  /* Arrow pointer; the tip is the element's top-left corner. */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 2l7.5 19 2.6-7.6L21 11z' fill='%23f1f1f3' stroke='%230e0e10' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat 0 0 / contain;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+}
+/* Click ring, shown by ML.click(). */
+.fake-cursor::after {
+  content: '';
+  position: absolute;
+  left: -22px;
+  top: -22px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+  opacity: var(--ring, 0);
+  transform: scale(var(--ring-scale, 0.4));
+}
