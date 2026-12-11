@@ -3,7 +3,8 @@
 //   public/videos/<id>.jpg  poster taken from the middle of the effect
 // The 1080p master stays in video/.renders/ (git-ignored).
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, readdirSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -31,13 +32,68 @@ function run(cmd, args, opts = {}) {
 const hyperframes = (...args) => run(process.execPath, [cli, ...args]);
 const ffmpeg = (...args) => run('ffmpeg', ['-v', 'error', '-y', ...args]);
 
-const ids = readdirSync(compDir)
+// ---- options ---------------------------------------------------------
+// npm run video                  render compositions that changed since the last render
+// npm run video -- --only fade   one composition (comma-separated for several)
+// npm run video -- --draft       quick low-quality render into video/.renders/ only
+// npm run video -- --force       render everything again
+const argv = process.argv.slice(2);
+const flag = (name) => argv.includes(`--${name}`);
+const value = (name) => {
+  const i = argv.indexOf(`--${name}`);
+  return i >= 0 ? argv[i + 1] : undefined;
+};
+const draft = flag('draft');
+const force = flag('force');
+const only = value('only')?.split(',').map((s) => s.trim()).filter(Boolean);
+
+const all = readdirSync(compDir)
   .filter((f) => f.endsWith('.html'))
   .map((f) => f.slice(0, -5))
   .sort();
 
+if (only) {
+  const unknown = only.filter((id) => !all.includes(id));
+  if (unknown.length) {
+    console.error(`Unknown composition(s): ${unknown.join(', ')}`);
+    process.exit(1);
+  }
+}
+
+// ---- change detection ------------------------------------------------
+// A composition is stale when its own file, anything in video/shared/, or the
+// HyperFrames version changed since its last render.
+const cachePath = join(videoDir, '.render-cache.json');
+const cache = existsSync(cachePath) ? JSON.parse(readFileSync(cachePath, 'utf8')) : {};
+const hfVersion = JSON.parse(readFileSync(join(root, 'node_modules', 'hyperframes', 'package.json'), 'utf8')).version;
+
+const filesIn = (dir) =>
+  readdirSync(dir, { withFileTypes: true })
+    .flatMap((d) => (d.isDirectory() ? filesIn(join(dir, d.name)) : [join(dir, d.name)]))
+    .sort();
+// Text files are hashed with LF line endings so a checkout with core.autocrlf
+// (CRLF on Windows) gives the same hash as one without.
+const contentOf = (f) =>
+  /\.(html|css|js|json|svg|txt)$/i.test(f) ? readFileSync(f, 'utf8').replace(/\r\n/g, '\n') : readFileSync(f);
+const sharedHash = (() => {
+  const h = createHash('sha1');
+  for (const f of filesIn(join(videoDir, 'shared'))) h.update(f.slice(videoDir.length).replaceAll('\\', '/')).update(contentOf(f));
+  return h.digest('hex');
+})();
+const hashOf = (id) =>
+  createHash('sha1')
+    .update(hfVersion)
+    .update(sharedHash)
+    .update(contentOf(join(compDir, `${id}.html`)))
+    .digest('hex');
+const isStale = (id) =>
+  force || draft || cache[id] !== hashOf(id) ||
+  !existsSync(join(outDir, `${id}.mp4`)) || !existsSync(join(outDir, `${id}.jpg`));
+
+const ids = (only ?? all).filter(isStale);
+
 if (!ids.length) {
-  console.log('No compositions in video/compositions/.');
+  console.log('All videos are up to date. Use --force to render again.');
   process.exit(0);
 }
 
@@ -48,6 +104,14 @@ console.log('Linting compositions...');
 hyperframes('lint', '--include-unmounted');
 
 for (const id of ids) {
+  if (draft) {
+    const out = join(renderDir, `${id}.draft.mp4`);
+    console.log(`\n[${id}] draft render`);
+    hyperframes('render', '-c', `compositions/${id}.html`, '-o', out, '--quality', 'draft');
+    console.log(`[${id}] draft: ${out}`);
+    continue;
+  }
+
   console.log(`\n[${id}] rendering`);
   const master = join(renderDir, `${id}.mp4`);
   hyperframes('render', '-c', `compositions/${id}.html`, '-o', master);
@@ -65,6 +129,9 @@ for (const id of ids) {
     '-frames:v', '1', '-vf', 'scale=1280:-2:flags=lanczos', '-q:v', '5',
     join(outDir, `${id}.jpg`),
   );
+
+  cache[id] = hashOf(id);
+  writeFileSync(cachePath, JSON.stringify(cache, null, 2) + '\n');
 }
 
-console.log(`\nDone: ${ids.length} video(s) in public/videos/.`);
+console.log(`\nDone: ${ids.length} ${draft ? 'draft(s) in video/.renders/' : 'video(s) in public/videos/'}.`);
