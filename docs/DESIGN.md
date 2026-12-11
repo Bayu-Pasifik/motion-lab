@@ -246,7 +246,10 @@ Aturan:
 | `ML.fakeCursor(tl, el, points, at)` | Menggerakkan cursor palsu melalui titik-titik dengan ease `power2.inOut` dan sedikit overshoot; mengembalikan posisi per waktu agar efek bisa bereaksi |
 | `ML.fakeScroll(tl, el, distance, at, dur)` | Mengganti scroll dengan `translateY`, lalu memanggil update efek dari `progress` |
 | `ML.seeded(seed)` | PRNG (mulberry32) untuk scramble dan partikel |
-| `ML.canvasDriver(tl, draw, at, dur)` | Memanggil `draw(progress)` lewat `onUpdate` supaya canvas bisa di-seek per frame |
+| `ML.driver(tl, draw, at, dur)` | Memanggil `draw(progress)` di setiap frame lewat setter properti (bukan `onUpdate`), supaya canvas dan efek turunan tetap jalan saat timeline di-seek |
+| `ML.track(tl, cursor, fn, at, dur)` | Memanggil `fn(x, y, progress)` dari posisi cursor palsu, untuk efek yang bereaksi ke cursor |
+| `ML.click(tl, cursor, at)` | Umpan balik klik: cursor mengecil dan cincin aksen membesar |
+| `ML.timeline(id)` | Membuat timeline root `paused` dan mendaftarkannya di `window.__timelines` |
 
 ### 5.5 Pola per jenis efek
 
@@ -255,7 +258,7 @@ Aturan:
 | Transisi / teks | Langsung dengan GSAP; tampilkan 2 kali dengan jeda 0,4 detik |
 | Cursor / hover | `fakeCursor` mendekati target, berhenti, menjauh; efek membaca posisi cursor dari helper |
 | Scroll | `fakeScroll` pada kontainer di dalam bingkai "browser" sederhana (bar atas 40 px) supaya penonton paham itu halaman yang di-scroll |
-| Canvas / partikel | `canvasDriver` + `seeded` |
+| Canvas / partikel | `driver` + `seeded` |
 | Transisi halaman | Dua "halaman" mock penuh layar, transisi di tengah video |
 
 ## 6. Script render (`scripts/render-videos.mjs`)

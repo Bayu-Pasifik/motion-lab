@@ -17,7 +17,7 @@ Format: `[ ]` belum, `[x]` selesai. Kode F mengacu ke kebutuhan di PRD §7. Esti
 - [x] **T1.1** Buat `video/shared/tokens.css`: ukuran kanvas, warna, Inter lokal (`video/shared/fonts/`).
 - [x] **T1.2** Buat `video/shared/frame.css`: title card, end card, safe area 96 px, bingkai "browser" untuk efek scroll.
 - [x] **T1.3** Salin `gsap.min.js` (versi sama dengan `package.json`) ke `video/shared/`.
-- [ ] **T1.4** Buat `video/shared/helpers.js`: `titleCard`, `endCard`, `fakeCursor`, `fakeScroll`, `seeded`, `canvasDriver`.
+- [x] **T1.4** Buat `video/shared/helpers.js`: `titleCard`, `endCard`, `fakeCursor`, `fakeScroll`, `seeded`, `driver`.
 - [ ] **T1.5** Buat komposisi acuan `video/compositions/fade.html`. Cek di `npx hyperframes preview` bahwa seek bolak-balik menghasilkan frame yang sama.
 - [ ] **T1.6** Render manual `fade` ke MP4; cek loop mulus (frame awal = frame akhir) dan font benar.
 
@@ -67,7 +67,7 @@ Urutan dari yang paling mudah. Tiap efek: tulis komposisi, preview, `npm run vid
 - [ ] **T5.8** `image-trail` (`fakeCursor`, gambar lokal)
 - [ ] **T5.9** `stacking-cards` (`fakeScroll`, bingkai browser)
 - [ ] **T5.10** `horizontal-scroll-pinned` (`fakeScroll`)
-- [ ] **T5.11** `particle-burst` (`canvasDriver` + `seeded`)
+- [ ] **T5.11** `particle-burst` (`driver` + `seeded`)
 
 Selesai bila: 12 video ada, total `public/videos` ≤ 25 MB, tiap video ≤ 4 MB.
 
