@@ -14,7 +14,7 @@ Format: `[ ]` belum, `[x]` selesai. Kode F mengacu ke kebutuhan di PRD §7. Esti
 
 ## Fase 1: Fondasi video (± 6 jam) · F1, F2
 
-- [ ] **T1.1** Buat `video/shared/tokens.css`: ukuran kanvas, warna, Inter lokal (`video/shared/fonts/`).
+- [x] **T1.1** Buat `video/shared/tokens.css`: ukuran kanvas, warna, Inter lokal (`video/shared/fonts/`).
 - [ ] **T1.2** Buat `video/shared/frame.css`: title card, end card, safe area 96 px, bingkai "browser" untuk efek scroll.
 - [ ] **T1.3** Salin `gsap.min.js` (versi sama dengan `package.json`) ke `video/shared/`.
 - [ ] **T1.4** Buat `video/shared/helpers.js`: `titleCard`, `endCard`, `fakeCursor`, `fakeScroll`, `seeded`, `canvasDriver`.

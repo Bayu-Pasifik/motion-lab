@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Motion Lab showreel</title>
+    <link rel="stylesheet" href="shared/tokens.css" />
+    <script src="shared/gsap.min.js"></script>
+  </head>
+  <body>
+    <!--
+      Showreel placeholder (task T6.5). Each effect lives in compositions/<effect-id>.html
+      and is rendered on its own with: npx hyperframes render -c compositions/<id>.html
+    -->
+    <div id="root" data-composition-id="showreel" data-start="0" data-duration="1" data-width="1920" data-height="1080"></div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines['showreel'] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
