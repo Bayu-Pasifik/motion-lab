@@ -5,6 +5,8 @@ import { useGSAP } from '@gsap/react';
 import { categories, effects, PERF, MOBILE, mobileKey, prefersReducedMotion } from '../lib.js';
 import { hasDemo } from '../demos/index.jsx';
 import { PerfBadge, MobileBadge } from './Badge.jsx';
+import { hasVideo, videoList } from '../video/index.js';
+import Showreel from '../video/Showreel.jsx';
 
 gsap.registerPlugin(useGSAP);
 
@@ -33,6 +35,7 @@ export default function Home() {
   const [perf, setPerf] = useState('');
   const [mob, setMob] = useState('');
   const [demoOnly, setDemoOnly] = useState(false);
+  const [videoOnly, setVideoOnly] = useState(false);
   const hero = useRef(null);
 
   useGSAP(
@@ -57,9 +60,10 @@ export default function Home() {
         (!perf || e.perf === perf) &&
         (!mob || mobileKey(e.mobile) === mob) &&
         (!demoOnly || hasDemo(e.id)) &&
+        (!videoOnly || hasVideo(e.id)) &&
         (!needle || `${e.name} ${e.alias} ${e.how}`.toLowerCase().includes(needle)),
     );
-  }, [q, cat, perf, mob, demoOnly]);
+  }, [q, cat, perf, mob, demoOnly, videoOnly]);
 
   const demoCount = effects.filter((e) => hasDemo(e.id)).length;
   const reset = () => {
@@ -68,8 +72,9 @@ export default function Home() {
     setPerf('');
     setMob('');
     setDemoOnly(false);
+    setVideoOnly(false);
   };
-  const filtered = q || cat || perf || mob || demoOnly;
+  const filtered = q || cat || perf || mob || demoOnly || videoOnly;
 
   return (
     <>
@@ -85,8 +90,11 @@ export default function Home() {
           <div><dt>Efek</dt><dd>{effects.length}</dd></div>
           <div><dt>Kategori</dt><dd>{categories.length}</dd></div>
           <div><dt>Demo hidup</dt><dd>{demoCount}</dd></div>
+          <div><dt>Video</dt><dd>{videoList.length}</dd></div>
         </dl>
       </section>
+
+      <Showreel />
 
       <section className="filters" aria-label="Filter">
         <label className="search">
@@ -116,6 +124,14 @@ export default function Home() {
           >
             Hanya demo hidup
           </button>
+          <button
+            type="button"
+            className={`chip${videoOnly ? ' on' : ''}`}
+            aria-pressed={videoOnly}
+            onClick={() => setVideoOnly(!videoOnly)}
+          >
+            Ada video
+          </button>
           {filtered && (
             <button type="button" className="chip reset" onClick={reset}>Reset</button>
           )}
@@ -133,7 +149,12 @@ export default function Home() {
               <Link to={`/efek/${e.id}`} className="card">
                 <div className="card-top">
                   <span className="cat">{categories.find((c) => c.slug === e.category)?.name}</span>
-                  {hasDemo(e.id) && <span className="live">● demo</span>}
+                  <span className="card-flags">
+                    {hasDemo(e.id) && <span className="live">● demo</span>}
+                    {hasVideo(e.id) && (
+                      <span className="has-video" role="img" aria-label="ada video" title="Ada video">▶</span>
+                    )}
+                  </span>
                 </div>
                 <h2>{e.name}</h2>
                 <p className="alias">{e.alias}</p>

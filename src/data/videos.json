@@ -1,0 +1,110 @@
+[
+  {
+    "id": "card-fan",
+    "duration": 6,
+    "bytes": 102315,
+    "width": 1280,
+    "height": 720,
+    "poster": true,
+    "v": "d759b208"
+  },
+  {
+    "id": "fade",
+    "duration": 6,
+    "bytes": 51743,
+    "width": 1280,
+    "height": 720,
+    "poster": true,
+    "v": "0d78773c"
+  },
+  {
+    "id": "flip-3d",
+    "duration": 6,
+    "bytes": 100695,
+    "width": 1280,
+    "height": 720,
+    "poster": true,
+    "v": "c45b68d1"
+  },
+  {
+    "id": "horizontal-scroll-pinned",
+    "duration": 8,
+    "bytes": 153216,
+    "width": 1280,
+    "height": 720,
+    "poster": true,
+    "v": "dbfa0c4e"
+  },
+  {
+    "id": "image-trail",
+    "duration": 6,
+    "bytes": 131706,
+    "width": 1280,
+    "height": 720,
+    "poster": true,
+    "v": "01f27582"
+  },
+  {
+    "id": "kinetic-typography",
+    "duration": 6,
+    "bytes": 167937,
+    "width": 1280,
+    "height": 720,
+    "poster": true,
+    "v": "a5be12a7"
+  },
+  {
+    "id": "magnetic-button",
+    "duration": 6,
+    "bytes": 75719,
+    "width": 1280,
+    "height": 720,
+    "poster": true,
+    "v": "80fb2577"
+  },
+  {
+    "id": "number-count-up",
+    "duration": 6,
+    "bytes": 77879,
+    "width": 1280,
+    "height": 720,
+    "poster": true,
+    "v": "3dbc7fd4"
+  },
+  {
+    "id": "page-transition-curtain",
+    "duration": 6,
+    "bytes": 94803,
+    "width": 1280,
+    "height": 720,
+    "poster": true,
+    "v": "ed7c17b7"
+  },
+  {
+    "id": "particle-burst",
+    "duration": 6,
+    "bytes": 330447,
+    "width": 1280,
+    "height": 720,
+    "poster": true,
+    "v": "fe0ad316"
+  },
+  {
+    "id": "stacking-cards",
+    "duration": 8,
+    "bytes": 116324,
+    "width": 1280,
+    "height": 720,
+    "poster": true,
+    "v": "dc539b8d"
+  },
+  {
+    "id": "text-scramble",
+    "duration": 6,
+    "bytes": 95019,
+    "width": 1280,
+    "height": 720,
+    "poster": true,
+    "v": "de4209f8"
+  }
+]

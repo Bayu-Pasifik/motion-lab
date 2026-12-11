@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Horizontal scroll (pinned)</title>
+    <meta name="ml-poster" content="4.0" />
+    <link rel="stylesheet" href="../shared/tokens.css" />
+    <link rel="stylesheet" href="../shared/frame.css" />
+    <script src="../shared/gsap.min.js"></script>
+    <script src="../shared/helpers.js"></script>
+    <style>
+      /* View is 1436 x 784 px (browser 1440 x 840 minus border and bar). */
+      .page { position: absolute; left: 0; top: 0; width: 100%; }
+      .intro { height: 340px; padding: 70px 80px 0; }
+      .intro h2 { font-size: 96px; font-weight: 800; letter-spacing: -0.05em; line-height: 1; }
+      .intro p { font-size: 28px; color: var(--muted); margin-top: 16px; }
+      .pin { position: relative; height: 784px; overflow: hidden; border-top: 2px solid var(--line); }
+      .track { position: absolute; left: 0; top: 92px; display: flex; gap: 40px; padding: 0 80px; }
+      .panel {
+        flex: 0 0 900px;
+        height: 560px;
+        border-radius: 32px;
+        padding: 52px 60px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .panel .n { font-family: var(--mono); font-size: 28px; opacity: 0.7; }
+      .panel h3 { font-size: 130px; font-weight: 800; letter-spacing: -0.05em; line-height: 1; }
+      .p1 { background: #1f2a44; } .p2 { background: #2a2140; } .p3 { background: #183a2f; }
+      .p4 { background: #3a2318; } .p5 { background: var(--accent); color: var(--bg); }
+      .pin-label { position: absolute; left: 80px; top: 30px; font-family: var(--mono); font-size: 24px; color: var(--muted); }
+      .pin-label b { color: var(--accent); font-weight: 400; }
+      .outro { height: 400px; padding: 70px 80px; font-size: 72px; font-weight: 800; letter-spacing: -0.04em; color: var(--muted); }
+      .hud {
+        position: absolute;
+        right: 28px;
+        top: 20px;
+        z-index: 3;
+        padding: 12px 18px;
+        border-radius: 14px;
+        background: rgba(14, 14, 16, 0.85);
+        border: 2px solid var(--line);
+        font-family: var(--mono);
+        font-size: 24px;
+        line-height: 1.5;
+        color: var(--muted);
+        white-space: pre;
+      }
+      .hud b { color: var(--text); font-weight: 400; }
+      .progress { position: absolute; left: 80px; right: 80px; bottom: 50px; height: 8px; border-radius: 4px; background: var(--line); }
+      .progress i { display: block; height: 100%; border-radius: 4px; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="horizontal-scroll-pinned" data-start="0" data-duration="8" data-width="1920" data-height="1080">
+      <header class="title-card">
+        <div class="mask"><p class="cat">Efek berbasis scroll</p></div>
+        <div class="mask"><h1>Horizontal scroll</h1></div>
+      </header>
+
+      <main class="scene">
+        <div class="browser">
+          <div class="browser-bar"><i></i><i></i><i></i><span class="url">motionlab.dev/galeri</span></div>
+          <div class="browser-view">
+            <div class="page">
+              <section class="intro">
+                <h2>Galeri karya</h2>
+                <p>Scroll ke bawah. Bagian berikut akan di-pin dan bergerak ke samping.</p>
+              </section>
+              <section class="pin">
+                <p class="pin-label">section di-pin · <b>scrub</b> mengikuti scroll</p>
+                <div class="track">
+                  <article class="panel p1"><span class="n">01</span><h3>Pantai</h3></article>
+                  <article class="panel p2"><span class="n">02</span><h3>Kota</h3></article>
+                  <article class="panel p3"><span class="n">03</span><h3>Hutan</h3></article>
+                  <article class="panel p4"><span class="n">04</span><h3>Gurun</h3></article>
+                  <article class="panel p5"><span class="n">05</span><h3>Selesai</h3></article>
+                </div>
+                <div class="progress"><i></i></div>
+              </section>
+              <section class="outro">Pin lepas, scroll normal lagi.</section>
+            </div>
+            <div class="hud"></div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="end-card">
+        <p class="brand">Motion<span>/</span>Lab</p>
+        <p class="id">#/efek/horizontal-scroll-pinned</p>
+      </footer>
+    </div>
+
+    <script>
+      const tl = ML.timeline('horizontal-scroll-pinned');
+      const page = ML.$('.page');
+      const track = ML.$('.track');
+      const bar = ML.$('.progress i');
+      const hud = ML.$('.hud');
+
+      const VIEW_W = 1436;
+      const PIN_AT = 340; // the pinned section reaches the top after the intro
+      const TRACK_W = 5 * 900 + 4 * 40 + 2 * 80;
+      const H = TRACK_W - VIEW_W; // horizontal distance = pinned scroll length
+      const OUTRO = 320;
+      const MAX = PIN_AT + H + OUTRO;
+
+      ML.titleCard(tl, 0);
+
+      // One long, steady scroll (like a trackpad) from top to bottom.
+      const state = { s: 0 };
+      tl.to(state, { s: MAX, duration: 5.6, ease: 'power1.inOut' }, 1.1);
+
+      // ScrollTrigger pin + scrub, reproduced from the scroll offset on every frame.
+      ML.driver(tl, () => {
+        const s = state.s;
+        const inPin = Math.min(Math.max(s - PIN_AT, 0), H);
+        const pageY = -Math.min(s, PIN_AT) - Math.max(0, s - PIN_AT - H);
+        page.style.transform = `translateY(${pageY.toFixed(2)}px)`;
+        track.style.transform = `translateX(${(-inPin).toFixed(2)}px)`;
+        bar.style.transform = `scaleX(${(inPin / H).toFixed(4)})`;
+        const pinned = s > PIN_AT && s < PIN_AT + H;
+        hud.innerHTML = `scrollY    <b>${String(Math.round(s)).padStart(4, ' ')}px</b>\ntranslateX <b>${String(-Math.round(inPin)).padStart(5, ' ')}px</b>\npin        <b>${pinned ? 'aktif' : '  -  '}</b>`;
+      }, 0.8, 6.4);
+
+      ML.endCard(tl, 7.2);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Image trail</title>
+    <meta name="ml-poster" content="2.6" />
+    <link rel="stylesheet" href="../shared/tokens.css" />
+    <link rel="stylesheet" href="../shared/frame.css" />
+    <script src="../shared/gsap.min.js"></script>
+    <script src="../shared/helpers.js"></script>
+    <style>
+      .hint {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 120px;
+        font-weight: 800;
+        letter-spacing: -0.05em;
+        color: var(--line);
+        white-space: nowrap;
+      }
+      .trail { position: absolute; inset: 0; z-index: 1; } /* own stacking context: trail images stay under the cursor */
+      /* "Images" are local CSS artwork, so the render needs no network. */
+      .shot {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 240px;
+        height: 170px;
+        margin: -85px 0 0 -120px;
+        border-radius: 20px;
+        opacity: 0;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        overflow: hidden;
+      }
+      .shot::after {
+        content: '';
+        position: absolute;
+        left: 22px;
+        bottom: 20px;
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.22);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="image-trail" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+      <header class="title-card">
+        <div class="mask"><p class="cat">Cursor &amp; interaksi mouse</p></div>
+        <div class="mask"><h1>Image trail</h1></div>
+      </header>
+
+      <main class="scene">
+        <p class="hint">Gerakkan kursor</p>
+        <div class="trail"></div>
+        <div class="fake-cursor"></div>
+      </main>
+
+      <footer class="end-card">
+        <p class="brand">Motion<span>/</span>Lab</p>
+        <p class="id">#/efek/image-trail</p>
+      </footer>
+    </div>
+
+    <script>
+      const tl = ML.timeline('image-trail');
+      const cursor = ML.$('.fake-cursor');
+      const trail = ML.$('.trail');
+
+      const START = 0.9, END = 4.7;
+      // The cursor path is a function of time (a Lissajous curve), so every trail image's
+      // spawn point is known up front and each image is a plain tween: fully seekable.
+      const pos = (t) => {
+        const u = ((t - START) / (END - START)) * Math.PI * 2;
+        return { x: 960 + 640 * Math.sin(u + 0.3), y: 540 + 250 * Math.sin(2 * u) };
+      };
+
+      const palettes = [
+        ['#e8ff59', '#59ffd1'], ['#ff7b7b', '#ffd166'], ['#6ee7a0', '#1f2a44'],
+        ['#8b7bff', '#ff7bd5'], ['#ffd166', '#ff7b4a'], ['#59c2ff', '#2a2140'],
+      ];
+
+      ML.titleCard(tl, 0);
+      tl.fromTo('.hint', { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.8);
+
+      // Cursor follows the curve.
+      tl.set(cursor, { opacity: 1 }, START);
+      ML.driver(tl, (p) => {
+        const { x, y } = pos(START + p * (END - START));
+        cursor.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+      }, START, END - START);
+      tl.to(cursor, { opacity: 0, duration: 0.2 }, END);
+
+      // Spawn an image every time the cursor has travelled 150 px (sampled finely).
+      let last = pos(START), travelled = 150, n = 0;
+      for (let t = START; t <= END - 0.05; t += 1 / 120) {
+        const p = pos(t);
+        travelled += Math.hypot(p.x - last.x, p.y - last.y);
+        last = p;
+        if (travelled < 150) continue;
+        travelled = 0;
+        const [a, b] = palettes[n % palettes.length];
+        const el = document.createElement('div');
+        el.className = 'shot';
+        el.style.background = `linear-gradient(${(n * 47) % 360}deg, ${a}, ${b})`;
+        el.style.zIndex = String(n);
+        trail.appendChild(el);
+        const rot = ((n * 37) % 24) - 12;
+        gsap.set(el, { x: p.x, y: p.y, rotation: rot }); // placed at build time, hidden until spawned
+        // set + to (not fromTo): a set restores the previous state when seeking backwards.
+        tl.set(el, { opacity: 1, scale: 0.4 }, t);
+        tl.to(el, { scale: 1, duration: 0.35, ease: 'back.out(2)' }, t);
+        tl.to(el, { opacity: 0, scale: 0.85, y: p.y + 40, duration: 0.5, ease: 'power2.in' }, t + 0.45);
+        n++;
+      }
+
+      ML.endCard(tl, 5.2);
+    </script>
+  </body>
+</html>

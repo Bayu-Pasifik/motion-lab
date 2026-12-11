@@ -1,8 +1,10 @@
 import { useEffect } from 'react';
-import { Routes, Route, Link, useLocation } from 'react-router-dom';
+import { Routes, Route, Link, NavLink, useLocation } from 'react-router-dom';
 import Lenis from 'lenis';
 import Home from './components/Home.jsx';
 import EffectPage from './components/EffectPage.jsx';
+import VideoGallery from './components/VideoGallery.jsx';
+import { videoList } from './video/index.js';
 import { prefersReducedMotion } from './lib.js';
 
 function useSmoothScroll() {
@@ -37,13 +39,17 @@ export default function App() {
       <a className="skip" href="#main">Lewati ke konten</a>
       <header className="top">
         <Link to="/" className="brand">Motion<span>/</span>Lab</Link>
-        <span className="top-note">katalog efek animasi &amp; transisi web</span>
+        <nav className="top-nav" aria-label="Utama">
+          <NavLink to="/" end>Katalog</NavLink>
+          <NavLink to="/video">Video ({videoList.length})</NavLink>
+        </nav>
       </header>
       <ScrollToTop />
       <main id="main">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/efek/:id" element={<EffectPage />} />
+          <Route path="/video" element={<VideoGallery />} />
           <Route path="*" element={<Home />} />
         </Routes>
       </main>

@@ -2,3 +2,6 @@ node_modules
 dist
 .playwright-mcp
 shot-*.png
+video/.renders/
+video/renders/
+video/.hyperframes/

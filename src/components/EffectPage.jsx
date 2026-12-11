@@ -1,15 +1,24 @@
 import { Component, Suspense, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import {
   buildPrompt,
+  buildVideoPrompt,
   categoryBySlug,
   describeMobile,
   describePerf,
   effectById,
   effects,
+  mobileKey,
 } from '../lib.js';
 import { demoFor } from '../demos/index.jsx';
 import { PerfBadge, MobileBadge } from './Badge.jsx';
+import CopyButton from './CopyButton.jsx';
+import StageTabs from '../video/StageTabs.jsx';
+import VideoPlayer from '../video/VideoPlayer.jsx';
+import SourceViewer from '../video/SourceViewer.jsx';
+import { formatBytes, formatDuration, hasVideo, videoFor } from '../video/index.js';
+
+const isTouch = typeof window !== 'undefined' && window.matchMedia('(hover: none)').matches;
 
 class DemoBoundary extends Component {
   state = { failed: false };
@@ -20,28 +29,11 @@ class DemoBoundary extends Component {
   }
 }
 
-function CopyButton({ text }) {
-  const [state, setState] = useState('idle');
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setState('done');
-    } catch {
-      setState('fail');
-    }
-    setTimeout(() => setState('idle'), 1800);
-  };
-  return (
-    <button type="button" className="btn" onClick={copy}>
-      {state === 'done' ? 'Tersalin ✓' : state === 'fail' ? 'Gagal menyalin' : 'Salin prompt'}
-    </button>
-  );
-}
-
 export default function EffectPage() {
   const { id } = useParams();
   const e = effectById[id];
   const [run, setRun] = useState(0);
+  const [params, setParams] = useSearchParams();
 
   if (!e) {
     return (
@@ -53,10 +45,27 @@ export default function EffectPage() {
   }
 
   const Demo = demoFor(e.id);
+  const withVideo = hasVideo(e.id);
+  const video = videoFor(e.id);
+  // Mouse-only effects cannot be tried on a touch screen, so their video opens first there.
+  const defaultTab = withVideo && mobileKey(e.mobile) === 'Desktop only' && isTouch ? 'video' : 'live';
+  const asked = params.get('v');
+  const tab = withVideo && (asked === 'video' || asked === 'live') ? asked : defaultTab;
+  const setTab = (t) => {
+    const next = new URLSearchParams(params);
+    if (t === defaultTab) next.delete('v');
+    else next.set('v', t);
+    setParams(next, { replace: true });
+  };
+  const tabs = [
+    { value: 'live', label: 'Demo hidup' },
+    { value: 'video', label: 'Video' },
+  ];
   const i = effects.findIndex((x) => x.id === e.id);
   const prev = effects[i - 1];
   const next = effects[i + 1];
   const prompt = buildPrompt(e);
+  const videoPrompt = buildVideoPrompt(e);
 
   return (
     <article className="detail">
@@ -66,26 +75,50 @@ export default function EffectPage() {
       <p className="alias">{e.alias}</p>
 
       <section className="stage-wrap" aria-label="Demo">
-        {Demo ? (
-          <>
-            <div className="stage">
-              <DemoBoundary key={run}>
-                <Suspense fallback={<p className="note center-abs">Memuat demo…</p>}>
-                  <Demo />
-                </Suspense>
-              </DemoBoundary>
-            </div>
-            <button type="button" className="btn ghost" onClick={() => setRun((n) => n + 1)}>
-              ↻ Putar ulang
-            </button>
-          </>
+        {withVideo && <StageTabs tabs={tabs} value={tab} onChange={setTab} idBase={`stage-${e.id}`} />}
+
+        {tab === 'video' ? (
+          <div
+            className="stage stage-video"
+            role="tabpanel"
+            id={`stage-${e.id}-panel-video`}
+            aria-labelledby={`stage-${e.id}-tab-video`}
+          >
+            <VideoPlayer key={e.id} id={e.id} label={e.name} restartKey={run} />
+          </div>
+        ) : Demo ? (
+          <div
+            className="stage"
+            {...(withVideo && { role: 'tabpanel', id: `stage-${e.id}-panel-live`, 'aria-labelledby': `stage-${e.id}-tab-live` })}
+          >
+            <DemoBoundary key={run}>
+              <Suspense fallback={<p className="note center-abs">Memuat demo…</p>}>
+                <Demo />
+              </Suspense>
+            </DemoBoundary>
+          </div>
         ) : (
           <div className="stage empty-stage">
             <p>Demo untuk efek ini belum dibuat.</p>
             <small>Status di katalog: {e.status}</small>
           </div>
         )}
+
+        {(tab === 'video' || Demo) && (
+          <div className="stage-actions">
+            <button type="button" className="btn ghost" onClick={() => setRun((n) => n + 1)}>
+              ↻ Putar ulang
+            </button>
+            {tab === 'video' && (
+              <a className="btn ghost" href={video.src} download={video.download}>
+                ⤓ Unduh MP4 <span className="muted">· {formatBytes(video.bytes)} · {formatDuration(video.duration)}</span>
+              </a>
+            )}
+          </div>
+        )}
       </section>
+
+      {withVideo && <SourceViewer key={e.id} id={e.id} />}
 
       <dl className="facts">
         <div>
@@ -108,6 +141,14 @@ export default function EffectPage() {
           <CopyButton text={prompt} />
         </div>
         <pre>{prompt}</pre>
+      </section>
+
+      <section className="prompt prompt-video">
+        <div className="prompt-head">
+          <h2>Prompt versi video (HyperFrames)</h2>
+          <CopyButton text={videoPrompt} label="Salin prompt video" />
+        </div>
+        <pre>{videoPrompt}</pre>
       </section>
 
       <nav className="pager" aria-label="Efek lain">

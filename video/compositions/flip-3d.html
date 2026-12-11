@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Flip 3D</title>
+    <meta name="ml-poster" content="2.0" />
+    <link rel="stylesheet" href="../shared/tokens.css" />
+    <link rel="stylesheet" href="../shared/frame.css" />
+    <script src="../shared/gsap.min.js"></script>
+    <script src="../shared/helpers.js"></script>
+    <style>
+      .row { display: flex; gap: 72px; perspective: 1800px; }
+      .flip { position: relative; width: 360px; height: 500px; transform-style: preserve-3d; }
+      .face {
+        position: absolute;
+        inset: 0;
+        border-radius: var(--radius);
+        backface-visibility: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 40px;
+      }
+      .front { background: var(--panel); border: 2px solid var(--line); }
+      .front .num { font-size: 120px; font-weight: 800; letter-spacing: -0.05em; color: var(--line); }
+      .front .label { font-size: 34px; font-weight: 600; color: var(--muted); }
+      .back { background: var(--accent); color: var(--bg); transform: rotateY(180deg); }
+      .back .num { font-size: 120px; font-weight: 800; letter-spacing: -0.05em; }
+      .back .label { font-size: 34px; font-weight: 700; }
+      .shadow {
+        position: absolute;
+        left: 10%;
+        right: 10%;
+        bottom: -60px;
+        height: 30px;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.55);
+        filter: blur(18px);
+        transform: translateZ(-1px);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="flip-3d" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+      <header class="title-card">
+        <div class="mask"><p class="cat">Transisi dasar</p></div>
+        <div class="mask"><h1>Flip 3D</h1></div>
+      </header>
+
+      <main class="scene">
+        <div class="row">
+          <div class="flip"><div class="shadow"></div>
+            <div class="face front"><span class="num">01</span><span class="label">Depan</span></div>
+            <div class="face back"><span class="num">01</span><span class="label">Belakang</span></div>
+          </div>
+          <div class="flip"><div class="shadow"></div>
+            <div class="face front"><span class="num">02</span><span class="label">Depan</span></div>
+            <div class="face back"><span class="num">02</span><span class="label">Belakang</span></div>
+          </div>
+          <div class="flip"><div class="shadow"></div>
+            <div class="face front"><span class="num">03</span><span class="label">Depan</span></div>
+            <div class="face back"><span class="num">03</span><span class="label">Belakang</span></div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="end-card">
+        <p class="brand">Motion<span>/</span>Lab</p>
+        <p class="id">#/efek/flip-3d</p>
+      </footer>
+    </div>
+
+    <script>
+      const tl = ML.timeline('flip-3d');
+      ML.titleCard(tl, 0);
+
+      // Cards rise in, flip to the back one after another, then flip back together.
+      tl.fromTo('.flip', { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out', stagger: 0.08 }, 0.8);
+      tl.to('.flip', { rotateY: 180, duration: 0.9, ease: 'power3.inOut', stagger: 0.22 }, 1.6);
+      // Lift slightly at mid-turn so the flip reads as 3D.
+      tl.to('.flip', { z: 120, duration: 0.45, ease: 'power2.out', yoyo: true, repeat: 1, stagger: 0.22 }, 1.6);
+      tl.to('.flip', { rotateY: 360, duration: 1, ease: 'power3.inOut', stagger: 0.06 }, 3.7);
+      tl.to('.flip', { z: 120, duration: 0.5, ease: 'power2.out', yoyo: true, repeat: 1, stagger: 0.06 }, 3.7);
+
+      ML.endCard(tl, 5.2);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Kinetic typography</title>
+    <meta name="ml-poster" content="2.6" />
+    <link rel="stylesheet" href="../shared/tokens.css" />
+    <link rel="stylesheet" href="../shared/frame.css" />
+    <script src="../shared/gsap.min.js"></script>
+    <script src="../shared/helpers.js"></script>
+    <style>
+      .type { display: flex; flex-direction: column; align-items: center; gap: 0; }
+      .line {
+        display: flex;
+        font-size: 210px;
+        font-weight: 800;
+        letter-spacing: -0.05em;
+        line-height: 0.92;
+        text-transform: uppercase;
+      }
+      .line.muted .ch { color: var(--muted); }
+      .line.accent .ch { color: var(--accent); }
+      .ch { display: inline-block; transform-origin: 50% 100%; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="kinetic-typography" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+      <header class="title-card">
+        <div class="mask"><p class="cat">Teks</p></div>
+        <div class="mask"><h1>Kinetic typography</h1></div>
+      </header>
+
+      <main class="scene">
+        <div class="type">
+          <div class="line" data-text="Gerak"></div>
+          <div class="line muted" data-text="adalah"></div>
+          <div class="line accent" data-text="bahasa"></div>
+        </div>
+      </main>
+
+      <footer class="end-card">
+        <p class="brand">Motion<span>/</span>Lab</p>
+        <p class="id">#/efek/kinetic-typography</p>
+      </footer>
+    </div>
+
+    <script>
+      // Split each line into letters (what SplitText does on the website version).
+      for (const line of ML.$$('.line')) {
+        line.innerHTML = [...line.dataset.text].map((c) => `<span class="ch">${c}</span>`).join('');
+      }
+      const lines = ML.$$('.line').map((l) => [...l.children]);
+      const all = lines.flat();
+
+      const tl = ML.timeline('kinetic-typography');
+      ML.titleCard(tl, 0);
+
+      // 1. Letters drop in, line by line.
+      tl.fromTo(all, { yPercent: -120, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.55, ease: 'back.out(2)', stagger: 0.025 }, 0.85);
+
+      // 2. A wave runs through every letter: each one's height and stretch is a pure
+      //    function of time and position, so any frame can be rendered on its own.
+      ML.driver(tl, (p) => {
+        const t = p * 3.0; // seconds into the wave
+        const amp = Math.sin(Math.PI * p); // ease the wave in and out
+        lines.forEach((chars, li) => {
+          chars.forEach((ch, i) => {
+            const phase = t * 6 - i * 0.55 - li * 0.9;
+            const s = Math.sin(phase);
+            ch.style.translate = `0 ${(-s * 46 * amp).toFixed(2)}px`;
+            ch.style.scale = `1 ${(1 + Math.max(0, s) * 0.28 * amp).toFixed(3)}`;
+          });
+        });
+      }, 1.7, 3.0);
+
+      // 3. The lines slide apart and back like a tracking change.
+      lines.forEach((chars, li) => {
+        const dir = li % 2 ? 1 : -1;
+        tl.to(chars, { x: (i) => (i - (chars.length - 1) / 2) * 18 * dir, duration: 0.6, ease: 'power2.inOut' }, 2.3);
+        tl.to(chars, { x: 0, duration: 0.6, ease: 'power2.inOut' }, 3.9);
+      });
+
+      ML.endCard(tl, 5.2);
+    </script>
+  </body>
+</html>

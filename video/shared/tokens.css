@@ -1,0 +1,51 @@
+/*
+ * Motion Lab video tokens.
+ * Same palette as the website (src/styles.css) so a video reads as a piece of the site.
+ * Fonts are local files: system fonts differ between machines and would break deterministic renders.
+ */
+@font-face { font-family: 'Inter'; src: url('fonts/inter-400.woff2') format('woff2'); font-weight: 400; font-display: block; }
+@font-face { font-family: 'Inter'; src: url('fonts/inter-600.woff2') format('woff2'); font-weight: 600; font-display: block; }
+@font-face { font-family: 'Inter'; src: url('fonts/inter-700.woff2') format('woff2'); font-weight: 700; font-display: block; }
+@font-face { font-family: 'Inter'; src: url('fonts/inter-800.woff2') format('woff2'); font-weight: 800; font-display: block; }
+@font-face { font-family: 'JetBrains Mono'; src: url('fonts/jetbrains-mono-400.woff2') format('woff2'); font-weight: 400; font-display: block; }
+@font-face { font-family: 'JetBrains Mono'; src: url('fonts/jetbrains-mono-700.woff2') format('woff2'); font-weight: 700; font-display: block; }
+
+:root {
+  /* canvas */
+  --w: 1920px;
+  --h: 1080px;
+  --safe: 96px;
+
+  /* palette (mirrors src/styles.css) */
+  --bg: #0e0e10;
+  --panel: #17171a;
+  --line: #2a2a30;
+  --text: #f1f1f3;
+  --muted: #9a9aa5;
+  --accent: #e8ff59;
+  --ok: #6ee7a0;
+  --warn: #ffd166;
+  --bad: #ff7b7b;
+
+  /* type */
+  --sans: 'Inter', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+  --radius: 28px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html,
+body {
+  width: var(--w);
+  height: var(--h);
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* No #root rule here: a sub-composition's root is merged into its host when it is
+   embedded (showreel), so a linked-stylesheet rule on #root would match nothing.
+   Layers in frame.css are positioned against the 1920x1080 body instead. */
