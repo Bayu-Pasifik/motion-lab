@@ -38,7 +38,7 @@ Selesai bila: `npm run video && npm run build` menghasilkan `dist/videos/fade.mp
 
 - [x] **T3.1** Pindahkan `CopyButton` ke `src/components/CopyButton.jsx`.
 - [x] **T3.2** Buat `src/video/index.js`: `hasVideo(id)`, `videoFor(id)` (path relatif, ukuran, durasi), `loadSource(id)` lewat `import.meta.glob` + `?raw`.
-- [ ] **T3.3** Buat `VideoPlayer.jsx`: poster, `muted playsInline loop`, `preload="metadata"`, status memuat/gagal, reduced motion (tanpa autoplay).
+- [x] **T3.3** Buat `VideoPlayer.jsx`: poster, `muted playsInline loop`, `preload="metadata"`, status memuat/gagal, reduced motion (tanpa autoplay).
 - [ ] **T3.4** Buat `StageTabs` dengan pola ARIA tabs (panah, Home/End).
 - [ ] **T3.5** Integrasikan ke `EffectPage.jsx`: tab hanya muncul bila ada video; state tab di query `?v=video`; tombol "Putar ulang" berfungsi di kedua tab.
 - [ ] **T3.6** Tombol "Unduh MP4" dengan ukuran file dan durasi (`download` attribute).
