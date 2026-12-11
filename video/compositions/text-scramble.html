@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Text scramble</title>
+    <meta name="ml-poster" content="2.0" />
+    <link rel="stylesheet" href="../shared/tokens.css" />
+    <link rel="stylesheet" href="../shared/frame.css" />
+    <script src="../shared/gsap.min.js"></script>
+    <script src="../shared/helpers.js"></script>
+    <style>
+      .lines { display: flex; flex-direction: column; gap: 26px; width: 1400px; }
+      .tag { color: var(--muted); font-family: var(--mono); font-size: 30px; letter-spacing: 0.08em; }
+      .out {
+        font-family: var(--mono);
+        font-size: 104px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        white-space: pre;
+        min-height: 1.1em; /* keep the block still while lines are empty */
+      }
+      .out .s { color: var(--accent); opacity: 0.85; }
+      .out.small { font-size: 64px; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="text-scramble" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+      <header class="title-card">
+        <div class="mask"><p class="cat">Teks</p></div>
+        <div class="mask"><h1>Text scramble</h1></div>
+      </header>
+
+      <main class="scene">
+        <div class="lines">
+          <p class="tag">// decode</p>
+          <p class="out" id="a"></p>
+          <p class="out" id="b"></p>
+          <p class="out small" id="c"></p>
+        </div>
+      </main>
+
+      <footer class="end-card">
+        <p class="brand">Motion<span>/</span>Lab</p>
+        <p class="id">#/efek/text-scramble</p>
+      </footer>
+    </div>
+
+    <script>
+      const GLYPHS = '!<>-_\\/[]{}=+*^?#ABCDEFGHJKLMNPQRSTUVWXYZ0123456789';
+      const STEPS_PER_SECOND = 15; // glyphs change 15 times a second, slow enough to read
+      const rand = ML.seeded(7);
+      // A fixed table of glyph picks, so the glyph at (char, step) is the same on every
+      // render and in any seek order.
+      const table = Array.from({ length: 4096 }, () => GLYPHS[Math.floor(rand() * GLYPHS.length)]);
+      const glyph = (i, step, salt) => table[(i * 131 + step * 17 + salt * 977) % table.length];
+      const esc = (c) => (c === '<' ? '&lt;' : c === '>' ? '&gt;' : c === '&' ? '&amp;' : c);
+
+      /**
+       * Scrambles el from `from` to `to` between at and at + duration. Characters settle
+       * left to right; unsettled ones show a glyph from the table (accent colour).
+       */
+      function scramble(tl, el, from, to, at, duration, salt) {
+        const len = Math.max(from.length, to.length);
+        ML.driver(tl, (p) => {
+          if (p <= 0) { el.textContent = from; return; }
+          const step = Math.floor(p * duration * STEPS_PER_SECOND);
+          let html = '';
+          for (let i = 0; i < len; i++) {
+            const settle = 0.25 + (i / len) * 0.7; // when this character lands
+            const start = (i / len) * 0.35; // when it starts scrambling
+            const target = to[i] ?? '';
+            if (p >= settle) html += esc(target);
+            else if (p >= start && target !== ' ') html += `<span class="s">${esc(glyph(i, step, salt))}</span>`;
+            else html += esc(from[i] ?? ' ');
+          }
+          el.innerHTML = html;
+        }, at, duration);
+      }
+
+      const tl = ML.timeline('text-scramble');
+      ML.titleCard(tl, 0);
+
+      const a = ML.$('#a'), b = ML.$('#b'), c = ML.$('#c');
+      scramble(tl, a, '', 'MOTION LAB', 0.85, 1.1, 1);
+      scramble(tl, b, '', 'TEXT DECODE', 1.15, 1.2, 2);
+      scramble(tl, c, '', 'efek animasi & transisi web', 1.45, 1.3, 3);
+      // Second pass: the lines change into new words.
+      scramble(tl, a, 'MOTION LAB', 'HACKER TEXT', 3.3, 1.1, 4);
+      scramble(tl, b, 'TEXT DECODE', 'SCRAMBLE IN', 3.55, 1.1, 5);
+      // ML.driver draws progress 0 when it is created; clear what the later passes drew.
+      a.textContent = b.textContent = c.textContent = '';
+
+      ML.endCard(tl, 5.2);
+    </script>
+  </body>
+</html>

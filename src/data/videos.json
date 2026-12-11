@@ -34,5 +34,14 @@
     "height": 720,
     "poster": true,
     "v": "a3bdd9a3"
+  },
+  {
+    "id": "text-scramble",
+    "duration": 6,
+    "bytes": 89741,
+    "width": 1280,
+    "height": 720,
+    "poster": true,
+    "v": "f5b32206"
   }
 ]
