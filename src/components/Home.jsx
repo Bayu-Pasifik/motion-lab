@@ -148,10 +148,7 @@ export default function Home() {
                   <span className="card-flags">
                     {hasDemo(e.id) && <span className="live">● demo</span>}
                     {hasVideo(e.id) && (
-                      <span className="has-video" title="Ada video">
-                        <span aria-hidden="true">▶</span>
-                        <span className="sr"> ada video</span>
-                      </span>
+                      <span className="has-video" role="img" aria-label="ada video" title="Ada video">▶</span>
                     )}
                   </span>
                 </div>
