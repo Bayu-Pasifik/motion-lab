@@ -2,6 +2,7 @@ import { Component, Suspense, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import {
   buildPrompt,
+  buildVideoPrompt,
   categoryBySlug,
   describeMobile,
   describePerf,
@@ -58,6 +59,7 @@ export default function EffectPage() {
   const prev = effects[i - 1];
   const next = effects[i + 1];
   const prompt = buildPrompt(e);
+  const videoPrompt = buildVideoPrompt(e);
 
   return (
     <article className="detail">
@@ -133,6 +135,14 @@ export default function EffectPage() {
           <CopyButton text={prompt} />
         </div>
         <pre>{prompt}</pre>
+      </section>
+
+      <section className="prompt prompt-video">
+        <div className="prompt-head">
+          <h2>Prompt versi video (HyperFrames)</h2>
+          <CopyButton text={videoPrompt} />
+        </div>
+        <pre>{videoPrompt}</pre>
       </section>
 
       <nav className="pager" aria-label="Efek lain">

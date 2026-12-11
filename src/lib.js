@@ -44,3 +44,26 @@ export function buildPrompt(e) {
   lines.push('Cek dokumentasi library terbaru (Context7) sebelum menulis kode.');
   return lines.join('\n');
 }
+
+// Prompt for rebuilding the effect as a HyperFrames video (same frame as Motion Lab videos).
+export function buildVideoPrompt(e) {
+  const scroll = e.category === 'efek-berbasis-scroll' || /scroll/i.test(`${e.name} ${e.alias} ${e.how}`);
+  const lines = [
+    `Buat video 6 detik efek "${e.name}" (${e.alias}) dengan HyperFrames.`,
+    'Kanvas 1920x1080, 30 fps, latar #0e0e10, aksen #e8ff59, font lokal (bukan font sistem atau CDN).',
+    'Struktur: title card 0-0.8 s, efek 0.8-5.2 s, end card 5.2-6 s; frame pertama dan terakhir latar kosong agar loop mulus.',
+    `Root: data-composition-id="${e.id}" data-duration="6" data-width="1920" data-height="1080".`,
+    `Timeline GSAP paused, daftarkan di window.__timelines["${e.id}"].`,
+  ];
+  if (mobileKey(e.mobile) === 'Desktop only')
+    lines.push('Efek ini butuh mouse: simulasikan dengan elemen cursor palsu yang digerakkan timeline, dan hitung reaksi efek dari posisi cursor itu di setiap frame.');
+  if (scroll)
+    lines.push('Ganti scroll dengan nilai offset yang di-tween timeline, lalu hitung posisi elemen dari offset itu di setiap frame (di dalam bingkai browser sederhana).');
+  if (e.perf === 'Berat')
+    lines.push('Canvas/WebGL: gambar ulang setiap frame sebagai fungsi waktu timeline, bukan requestAnimationFrame.');
+  lines.push(
+    'Jangan pakai Math.random tanpa seed, Date.now, setTimeout, atau aset dari jaringan; setiap frame harus sama walau di-seek acak.',
+    'Cek dokumentasi HyperFrames terbaru (Context7) sebelum menulis kode, lalu jalankan npx hyperframes lint.',
+  );
+  return lines.join('\n');
+}
