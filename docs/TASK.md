@@ -86,7 +86,7 @@ Selesai bila: 12 video ada, total `public/videos` ≤ 25 MB, tiap video ≤ 4 MB
 - [x] **T7.3** Lighthouse beranda sebelum dan sesudah: LCP dan ukuran JS awal tidak naik lebih dari 5 KB gzip. Patokan sebelum fitur video: `index-*.js` 394,31 KB, gzip 127,17 KB. Hasil (Playwright Chromium, jaringan 1,6 Mbps + latency 150 ms, CPU 4x, median 3 run; bukan Lighthouse): JS awal 131,41 KB gzip (+4,24 KB). LCP desktop `main` 1324 ms vs fitur 1380 ms; HP 1612 vs 1648 ms. Temuan: poster showreel sempat menjadi elemen LCP (1920 ms); diperbaiki dengan placeholder sampai interaksi pertama.
 - [x] **T7.4** Uji jaringan lambat (Fast 3G): tidak ada request video sebelum tab Video dibuka. Hasil (1,6 Mbps + 150 ms): beranda dan tab Demo hidup tanpa request media; tab Video memuat 1 poster + 1 MP4; galeri memuat poster semua kartu dan MP4 hanya untuk kartu yang terlihat (maksimal 4, ditambah kartu yang di-hover).
 - [x] **T7.5** Uji keyboard: tab, panel source, tombol unduh, kartu galeri. Hasil: urutan Tab wajar dengan fokus terlihat, panah/Home/End di tab berfungsi, panel source terbuka dengan Enter. Temuan: dua tombol bernama "Salin prompt" (sudah diperbaiki).
-- [ ] **T7.6** Perbarui `README.md`: bagian "Video" (cara menambah komposisi, `npm run video`, kebutuhan Node/FFmpeg).
+- [x] **T7.6** Perbarui `README.md`: bagian "Video" (cara menambah komposisi, `npm run video`, kebutuhan Node/FFmpeg).
 - [ ] **T7.7** Merge ke `main`; pastikan workflow Pages sukses dan video bisa diputar di URL produksi.
 
 ## Ringkasan estimasi

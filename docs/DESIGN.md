@@ -236,6 +236,7 @@ Aturan:
 - Timeline wajib `paused` dan didaftarkan dengan key yang sama dengan `data-composition-id` dan nama file.
 - Animasikan hanya properti visual (`transform`, `opacity`, warna, `clip-path`).
 - Untuk elemen yang muncul di tengah video, pakai `tl.set(...)` lalu `tl.to(...)`, bukan `fromTo` dengan `immediateRender: false`: saat timeline di-seek mundur melewati awal tween, `fromTo` menampilkan nilai `from`, sedangkan `set` mengembalikan keadaan sebelumnya.
+- Keadaan awal (posisi kursor, ring klik, posisi elemen) di-set saat build dengan `gsap.set`, bukan `tl.set(..., 0)`: seek pertama ke 0 tidak menjalankan `set` di t=0.
 - Teks yang berganti (URL, label) diubah lewat setter properti objek proxy (`tl.set(ui, { step: 1 })`), bukan `textContent` langsung, supaya ikut kembali saat di-seek mundur.
 - Dilarang: `Math.random()` tanpa seed, `Date.now()`, `setTimeout`, `requestAnimationFrame` bebas, fetch jaringan, font atau gambar dari CDN.
 - GSAP disalin ke `video/shared/` (bukan dari CDN) supaya render tetap jalan offline.
@@ -248,7 +249,7 @@ Aturan:
 | `ML.fakeCursor(tl, el, points, at)` | Menggerakkan cursor palsu melalui titik-titik dengan ease `power2.inOut` dan sedikit overshoot; mengembalikan posisi per waktu agar efek bisa bereaksi |
 | `ML.fakeScroll(tl, el, distance, at, dur)` | Mengganti scroll dengan `translateY`, lalu memanggil update efek dari `progress` |
 | `ML.seeded(seed)` | PRNG (mulberry32) untuk scramble dan partikel |
-| `ML.driver(tl, draw, at, dur)` | Memanggil `draw(progress)` di setiap frame lewat setter properti (bukan `onUpdate`), supaya canvas dan efek turunan tetap jalan saat timeline di-seek |
+| `ML.driver(tl, draw, at, dur)` | Memanggil `draw(progress)` setelah setiap render/seek timeline root selesai (bukan sebagai tween), supaya nilai yang dibaca (posisi kursor, angka) sudah final ke arah seek mana pun. Satu driver per elemen |
 | `ML.track(tl, cursor, fn, at, dur)` | Memanggil `fn(x, y, progress)` dari posisi cursor palsu, untuk efek yang bereaksi ke cursor |
 | `ML.click(tl, cursor, at)` | Umpan balik klik: cursor mengecil dan cincin aksen membesar |
 | `ML.timeline(id)` | Membuat timeline root `paused` dan mendaftarkannya di `window.__timelines` |
