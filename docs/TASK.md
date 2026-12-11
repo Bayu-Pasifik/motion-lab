@@ -59,7 +59,7 @@ Urutan dari yang paling mudah. Tiap efek: tulis komposisi, preview, `npm run vid
 
 - [x] **T5.1** `flip-3d`
 - [x] **T5.2** `number-count-up`
-- [ ] **T5.3** `kinetic-typography`
+- [x] **T5.3** `kinetic-typography`
 - [ ] **T5.4** `text-scramble` (pakai `seeded`; cek tidak berkedip > 3 kali/detik)
 - [ ] **T5.5** `card-fan`
 - [ ] **T5.6** `page-transition-curtain`
