@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Number Count-up</title>
+    <meta name="ml-poster" content="3.2" />
+    <link rel="stylesheet" href="../shared/tokens.css" />
+    <link rel="stylesheet" href="../shared/frame.css" />
+    <script src="../shared/gsap.min.js"></script>
+    <script src="../shared/helpers.js"></script>
+    <style>
+      .stats { display: grid; grid-template-columns: repeat(3, 440px); gap: 40px; }
+      .stat {
+        border-radius: var(--radius);
+        border: 2px solid var(--line);
+        background: var(--panel);
+        padding: 44px 44px 40px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .stat .value {
+        font-size: 112px;
+        font-weight: 800;
+        letter-spacing: -0.05em;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+      }
+      .stat .value small { font-size: 0.5em; color: var(--accent); margin-left: 6px; letter-spacing: -0.02em; }
+      .stat .label { color: var(--muted); font-size: 30px; font-weight: 600; }
+      .stat .bar { height: 10px; border-radius: 5px; background: var(--line); overflow: hidden; margin-top: 10px; }
+      .stat .bar i { display: block; height: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="number-count-up" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+      <header class="title-card">
+        <div class="mask"><p class="cat">Teks &amp; gerak CSS murni</p></div>
+        <div class="mask"><h1>Number Count-up</h1></div>
+      </header>
+
+      <main class="scene">
+        <div class="stats">
+          <div class="stat"><span class="value"><b>0</b></span><span class="label">Efek di katalog</span><span class="bar"><i></i></span></div>
+          <div class="stat"><span class="value"><b>0</b><small>%</small></span><span class="label">Lolos uji mobile</span><span class="bar"><i></i></span></div>
+          <div class="stat"><span class="value"><b>0</b></span><span class="label">Prompt disalin</span><span class="bar"><i></i></span></div>
+        </div>
+      </main>
+
+      <footer class="end-card">
+        <p class="brand">Motion<span>/</span>Lab</p>
+        <p class="id">#/efek/number-count-up</p>
+      </footer>
+    </div>
+
+    <script>
+      const tl = ML.timeline('number-count-up');
+      const stats = ML.$$('.stat');
+      // [first target, second target, bar max]
+      const targets = [[145, 160, 160], [87, 94, 100], [12400, 18950, 20000]];
+      // Indonesian thousands separator, without depending on the renderer's locale data.
+      const fmt = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
+      ML.titleCard(tl, 0);
+      tl.fromTo(stats, { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out', stagger: 0.08 }, 0.8);
+
+      // Each counter is a tweened number rendered on every frame through ML.driver.
+      stats.forEach((el, i) => {
+        const [a, b, max] = targets[i];
+        const out = el.querySelector('b');
+        const bar = el.querySelector('.bar i');
+        const state = { n: 0 };
+        tl.to(state, { n: a, duration: 1.8, ease: 'power3.out' }, 1.0 + i * 0.12);
+        tl.to(state, { n: b, duration: 1.1, ease: 'power2.inOut' }, 3.5 + i * 0.12);
+        ML.driver(tl, () => {
+          out.textContent = fmt(state.n);
+          bar.style.transform = `scaleX(${state.n / max})`;
+        }, 0.8, 4.4);
+      });
+
+      ML.endCard(tl, 5.2);
+    </script>
+  </body>
+</html>

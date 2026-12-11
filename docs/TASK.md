@@ -58,7 +58,7 @@ Selesai bila: halaman `#/efek/fade` bisa berpindah tab, video diputar, source bi
 Urutan dari yang paling mudah. Tiap efek: tulis komposisi, preview, `npm run video -- --only <id>`, cek di situs.
 
 - [x] **T5.1** `flip-3d`
-- [ ] **T5.2** `number-count-up`
+- [x] **T5.2** `number-count-up`
 - [ ] **T5.3** `kinetic-typography`
 - [ ] **T5.4** `text-scramble` (pakai `seeded`; cek tidak berkedip > 3 kali/detik)
 - [ ] **T5.5** `card-fan`
