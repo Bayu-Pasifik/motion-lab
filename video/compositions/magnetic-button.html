@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Magnetic button</title>
+    <meta name="ml-poster" content="2.4" />
+    <link rel="stylesheet" href="../shared/tokens.css" />
+    <link rel="stylesheet" href="../shared/frame.css" />
+    <script src="../shared/gsap.min.js"></script>
+    <script src="../shared/helpers.js"></script>
+    <style>
+      /* Fixed geometry: the button is centred on (960, 540). */
+      .field {
+        position: absolute;
+        left: 960px;
+        top: 540px;
+        width: 720px;
+        height: 720px;
+        margin: -360px 0 0 -360px;
+        border-radius: 50%;
+        border: 2px dashed rgba(154, 154, 165, 0.4);
+        opacity: 0;
+      }
+      .field-label {
+        position: absolute;
+        left: 960px;
+        top: 920px;
+        transform: translateX(-50%);
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 26px;
+        opacity: 0;
+      }
+      .magnet {
+        position: absolute;
+        left: 960px;
+        top: 540px;
+        width: 440px;
+        height: 150px;
+        margin: -75px 0 0 -220px;
+        border-radius: 75px;
+        background: var(--accent);
+        color: var(--bg);
+        display: grid;
+        place-items: center;
+        font-size: 44px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        box-shadow: 0 24px 60px rgba(232, 255, 89, 0.18);
+      }
+      .magnet span { display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="magnetic-button" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+      <header class="title-card">
+        <div class="mask"><p class="cat">Cursor &amp; interaksi mouse</p></div>
+        <div class="mask"><h1>Magnetic button</h1></div>
+      </header>
+
+      <main class="scene">
+        <div class="field"></div>
+        <p class="field-label">area magnet · r = 360px</p>
+        <div class="magnet"><span>Hubungi kami</span></div>
+        <div class="fake-cursor"></div>
+      </main>
+
+      <footer class="end-card">
+        <p class="brand">Motion<span>/</span>Lab</p>
+        <p class="id">#/efek/magnetic-button</p>
+      </footer>
+    </div>
+
+    <script>
+      const tl = ML.timeline('magnetic-button');
+      const btn = ML.$('.magnet');
+      const text = ML.$('.magnet span');
+      const CX = 960, CY = 540, R = 360;
+
+      ML.titleCard(tl, 0);
+      tl.fromTo('.magnet', { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(2)' }, 0.8);
+      tl.to('.field, .field-label', { opacity: 1, duration: 0.4 }, 1.0);
+
+      // Cursor: approach from the left, circle the button, leave, come back and click.
+      const pathEnd = ML.fakeCursor(tl, '.fake-cursor', [
+        { x: 300, y: 700 },
+        { x: 760, y: 470, dur: 0.7 },
+        { x: 1060, y: 420, dur: 0.6, ease: 'sine.inOut' },
+        { x: 1150, y: 620, dur: 0.5, ease: 'sine.inOut' },
+        { x: 860, y: 650, dur: 0.5, ease: 'sine.inOut' },
+        { x: 1620, y: 300, dur: 0.6, ease: 'power2.in' },
+        { x: 990, y: 560, dur: 0.7, ease: 'power3.out', hold: 0.3 },
+      ], 0.9);
+      ML.click(tl, '.fake-cursor', 4.6);
+
+      // Magnet: inside the field the button follows the cursor, with a smooth falloff to
+      // zero at the edge; the label moves further than the button for depth.
+      ML.track(tl, '.fake-cursor', (x, y) => {
+        const dx = x - CX, dy = y - CY;
+        const d = Math.hypot(dx, dy);
+        const f = d >= R ? 0 : (1 - d / R) ** 0.6; // stronger near the centre
+        btn.style.translate = `${(dx * 0.42 * f).toFixed(2)}px ${(dy * 0.42 * f).toFixed(2)}px`;
+        text.style.translate = `${(dx * 0.18 * f).toFixed(2)}px ${(dy * 0.18 * f).toFixed(2)}px`;
+      }, 0.9, pathEnd - 0.9);
+
+      tl.to('.magnet', { scale: 0.94, duration: 0.08 }, 4.6);
+      tl.to('.magnet', { scale: 1, duration: 0.3, ease: 'back.out(3)' }, 4.68);
+
+      ML.endCard(tl, 5.2);
+    </script>
+  </body>
+</html>

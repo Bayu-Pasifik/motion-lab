@@ -36,6 +36,15 @@
     "v": "beb0ba00"
   },
   {
+    "id": "magnetic-button",
+    "duration": 6,
+    "bytes": 75260,
+    "width": 1280,
+    "height": 720,
+    "poster": true,
+    "v": "a7420b23"
+  },
+  {
     "id": "number-count-up",
     "duration": 6,
     "bytes": 78708,
