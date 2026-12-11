@@ -87,7 +87,7 @@ Selesai bila: 12 video ada, total `public/videos` ≤ 25 MB, tiap video ≤ 4 MB
 - [x] **T7.4** Uji jaringan lambat (Fast 3G): tidak ada request video sebelum tab Video dibuka. Hasil (1,6 Mbps + 150 ms): beranda dan tab Demo hidup tanpa request media; tab Video memuat 1 poster + 1 MP4; galeri memuat poster semua kartu dan MP4 hanya untuk kartu yang terlihat (maksimal 4, ditambah kartu yang di-hover).
 - [x] **T7.5** Uji keyboard: tab, panel source, tombol unduh, kartu galeri. Hasil: urutan Tab wajar dengan fokus terlihat, panah/Home/End di tab berfungsi, panel source terbuka dengan Enter. Temuan: dua tombol bernama "Salin prompt" (sudah diperbaiki).
 - [x] **T7.6** Perbarui `README.md`: bagian "Video" (cara menambah komposisi, `npm run video`, kebutuhan Node/FFmpeg).
-- [ ] **T7.7** Merge ke `main`; pastikan workflow Pages sukses dan video bisa diputar di URL produksi.
+- [x] **T7.7** Merge ke `main`; pastikan workflow Pages sukses dan video bisa diputar di URL produksi. Hasil: merge 6eaf24b, workflow Pages (build + deploy) sukses; di produksi video efek dan galeri diputar di Chromium dan Firefox tanpa error, showreel.mp4 tersaji sebagai `video/mp4`.
 
 ## Ringkasan estimasi
 
