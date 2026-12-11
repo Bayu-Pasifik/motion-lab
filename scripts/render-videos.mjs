@@ -4,7 +4,7 @@
 // The 1080p master stays in video/.renders/ (git-ignored).
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -23,6 +23,11 @@ const posterAt = (id) => {
   const m = html.match(/<meta\s+name="ml-poster"\s+content="([\d.]+)"/);
   return m ? Number(m[1]) : POSTER_AT;
 };
+
+// Size budget per web video (PRD §8): warn above the target, fail above the hard limit.
+const WARN_BYTES = 1.5 * 1024 * 1024;
+const MAX_BYTES = 4 * 1024 * 1024;
+const mb = (b) => `${(b / 1024 / 1024).toFixed(2)} MB`;
 
 function run(cmd, args, opts = {}) {
   const r = spawnSync(cmd, args, { cwd: videoDir, stdio: 'inherit', ...opts });
@@ -129,6 +134,17 @@ for (const id of ids) {
     '-frames:v', '1', '-vf', 'scale=1280:-2:flags=lanczos', '-q:v', '5',
     join(outDir, `${id}.jpg`),
   );
+
+  const bytes = statSync(join(outDir, `${id}.mp4`)).size;
+  if (bytes > MAX_BYTES) {
+    console.error(`[${id}] ${mb(bytes)} is over the ${mb(MAX_BYTES)} limit. Shorten the composition or simplify it.`);
+    process.exitCode = 1;
+    rmSync(join(outDir, `${id}.mp4`)); // never leave an oversized file to be committed
+    rmSync(join(outDir, `${id}.jpg`));
+    continue; // not cached, so the next run tries again
+  }
+  if (bytes > WARN_BYTES) console.warn(`[${id}] warning: ${mb(bytes)} is over the ${mb(WARN_BYTES)} target.`);
+  else console.log(`[${id}] ${mb(bytes)}`);
 
   cache[id] = hashOf(id);
   writeFileSync(cachePath, JSON.stringify(cache, null, 2) + '\n');
