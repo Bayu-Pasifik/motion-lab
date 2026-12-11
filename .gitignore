@@ -4,3 +4,4 @@ dist
 shot-*.png
 video/.renders/
 video/renders/
+video/.hyperframes/
