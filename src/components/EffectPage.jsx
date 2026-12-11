@@ -10,6 +10,7 @@ import {
 } from '../lib.js';
 import { demoFor } from '../demos/index.jsx';
 import { PerfBadge, MobileBadge } from './Badge.jsx';
+import CopyButton from './CopyButton.jsx';
 
 class DemoBoundary extends Component {
   state = { failed: false };
@@ -18,24 +19,6 @@ class DemoBoundary extends Component {
   render() {
     return this.state.failed ? <p className="note center-abs">Demo gagal dimuat. Coba putar ulang atau muat ulang halaman.</p> : this.props.children;
   }
-}
-
-function CopyButton({ text }) {
-  const [state, setState] = useState('idle');
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setState('done');
-    } catch {
-      setState('fail');
-    }
-    setTimeout(() => setState('idle'), 1800);
-  };
-  return (
-    <button type="button" className="btn" onClick={copy}>
-      {state === 'done' ? 'Tersalin ✓' : state === 'fail' ? 'Gagal menyalin' : 'Salin prompt'}
-    </button>
-  );
 }
 
 export default function EffectPage() {

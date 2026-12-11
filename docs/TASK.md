@@ -36,7 +36,7 @@ Selesai bila: `npm run video && npm run build` menghasilkan `dist/videos/fade.mp
 
 ## Fase 3: UI halaman efek (± 6 jam) · F5, F6, F8
 
-- [ ] **T3.1** Pindahkan `CopyButton` ke `src/components/CopyButton.jsx`.
+- [x] **T3.1** Pindahkan `CopyButton` ke `src/components/CopyButton.jsx`.
 - [ ] **T3.2** Buat `src/video/index.js`: `hasVideo(id)`, `videoFor(id)` (path relatif, ukuran, durasi), `loadSource(id)` lewat `import.meta.glob` + `?raw`.
 - [ ] **T3.3** Buat `VideoPlayer.jsx`: poster, `muted playsInline loop`, `preload="metadata"`, status memuat/gagal, reduced motion (tanpa autoplay).
 - [ ] **T3.4** Buat `StageTabs` dengan pola ARIA tabs (panah, Home/End).
@@ -83,7 +83,7 @@ Selesai bila: 12 video ada, total `public/videos` ≤ 25 MB, tiap video ≤ 4 MB
 
 - [ ] **T7.1** Uji browser: Chrome, Firefox, Safari iOS (autoplay muted, `playsInline`, unduh).
 - [ ] **T7.2** Uji `prefers-reduced-motion` di beranda, halaman efek, dan galeri.
-- [ ] **T7.3** Lighthouse beranda sebelum dan sesudah: LCP dan ukuran JS awal tidak naik lebih dari 5 KB gzip.
+- [ ] **T7.3** Lighthouse beranda sebelum dan sesudah: LCP dan ukuran JS awal tidak naik lebih dari 5 KB gzip. Patokan sebelum fitur video: `index-*.js` 394,31 KB, gzip 127,17 KB.
 - [ ] **T7.4** Uji jaringan lambat (Fast 3G): tidak ada request video sebelum tab Video dibuka.
 - [ ] **T7.5** Uji keyboard: tab, panel source, tombol unduh, kartu galeri.
 - [ ] **T7.6** Perbarui `README.md`: bagian "Video" (cara menambah komposisi, `npm run video`, kebutuhan Node/FFmpeg).
