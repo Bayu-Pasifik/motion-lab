@@ -16,7 +16,7 @@ Format: `[ ]` belum, `[x]` selesai. Kode F mengacu ke kebutuhan di PRD §7. Esti
 
 - [x] **T1.1** Buat `video/shared/tokens.css`: ukuran kanvas, warna, Inter lokal (`video/shared/fonts/`).
 - [ ] **T1.2** Buat `video/shared/frame.css`: title card, end card, safe area 96 px, bingkai "browser" untuk efek scroll.
-- [ ] **T1.3** Salin `gsap.min.js` (versi sama dengan `package.json`) ke `video/shared/`.
+- [x] **T1.3** Salin `gsap.min.js` (versi sama dengan `package.json`) ke `video/shared/`.
 - [ ] **T1.4** Buat `video/shared/helpers.js`: `titleCard`, `endCard`, `fakeCursor`, `fakeScroll`, `seeded`, `canvasDriver`.
 - [ ] **T1.5** Buat komposisi acuan `video/compositions/fade.html`. Cek di `npx hyperframes preview` bahwa seek bolak-balik menghasilkan frame yang sama.
 - [ ] **T1.6** Render manual `fade` ke MP4; cek loop mulus (frame awal = frame akhir) dan font benar.
