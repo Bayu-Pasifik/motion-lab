@@ -18,15 +18,21 @@ const cli = join(root, 'node_modules', 'hyperframes', 'bin', 'hyperframes.mjs');
 // Poster time in seconds. A composition can override it with
 // <meta name="ml-poster" content="1.9" /> when 2.5 s lands on an in-between frame.
 const POSTER_AT = 2.5;
+
+// The showreel is video/index.html; every other id is video/compositions/<id>.html.
+const SHOWREEL = 'showreel';
+const sourceOf = (id) => (id === SHOWREEL ? 'index.html' : `compositions/${id}.html`);
 const posterAt = (id) => {
-  const html = readFileSync(join(compDir, `${id}.html`), 'utf8');
+  const html = readFileSync(join(videoDir, sourceOf(id)), 'utf8');
   const m = html.match(/<meta\s+name="ml-poster"\s+content="([\d.]+)"/);
   return m ? Number(m[1]) : POSTER_AT;
 };
 
 // Size budget per web video (PRD §8): warn above the target, fail above the hard limit.
+// The 30 s showreel gets a larger budget than a 6-8 s effect video.
 const WARN_BYTES = 1.5 * 1024 * 1024;
 const MAX_BYTES = 4 * 1024 * 1024;
+const budget = (id) => (id === SHOWREEL ? [3 * 1024 * 1024, 6 * 1024 * 1024] : [WARN_BYTES, MAX_BYTES]);
 const mb = (b) => `${(b / 1024 / 1024).toFixed(2)} MB`;
 
 function run(cmd, args, opts = {}) {
@@ -42,6 +48,7 @@ const ffmpeg = (...args) => run('ffmpeg', ['-v', 'error', '-y', ...args]);
 // npm run video -- --only fade   one composition (comma-separated for several)
 // npm run video -- --draft       quick low-quality render into video/.renders/ only
 // npm run video -- --force       render everything again
+// npm run video -- --only showreel   the showreel (video/index.html), built from the effect masters
 const argv = process.argv.slice(2);
 const flag = (name) => argv.includes(`--${name}`);
 const value = (name) => {
@@ -58,7 +65,7 @@ const all = readdirSync(compDir)
   .sort();
 
 if (only) {
-  const unknown = only.filter((id) => !all.includes(id));
+  const unknown = only.filter((id) => id !== SHOWREEL && !all.includes(id));
   if (unknown.length) {
     console.error(`Unknown composition(s): ${unknown.join(', ')}`);
     process.exit(1);
@@ -91,11 +98,27 @@ const hashOf = (id) =>
     .update(sharedHash)
     .update(contentOf(join(compDir, `${id}.html`)))
     .digest('hex');
+// The showreel changes when index.html or any effect it cuts from changes.
+const showreelHtml = () => readFileSync(join(videoDir, 'index.html'), 'utf8');
+const showreelClips = () => [...showreelHtml().matchAll(/src="\.renders\/([\w-]+)\.mp4"/g)].map((m) => m[1]);
+const showreelHash = () => {
+  const h = createHash('sha1').update(hfVersion).update(sharedHash).update(showreelHtml().replace(/\r\n/g, '\n'));
+  for (const id of showreelClips()) h.update(hashOf(id));
+  return h.digest('hex');
+};
+const currentHash = (id) => (id === SHOWREEL ? showreelHash() : hashOf(id));
 const isStale = (id) =>
-  force || draft || cache[id] !== hashOf(id) ||
+  force || draft || cache[id] !== currentHash(id) ||
   !existsSync(join(outDir, `${id}.mp4`)) || !existsSync(join(outDir, `${id}.jpg`));
 
-const ids = (only ?? all).filter(isStale);
+const effectIds = (only ?? all).filter((id) => id !== SHOWREEL).filter(isStale);
+// The showreel is part of a full run; with --only it must be named. Not in --draft runs.
+const wantShowreel = !draft && (only ? only.includes(SHOWREEL) : true) && isStale(SHOWREEL);
+// It cuts from the 1080p masters, which are not committed: render any that are missing.
+const missingMasters = wantShowreel
+  ? showreelClips().filter((id) => !effectIds.includes(id) && !existsSync(join(renderDir, `${id}.mp4`)))
+  : [];
+const ids = [...effectIds, ...missingMasters, ...(wantShowreel ? [SHOWREEL] : [])];
 
 if (!ids.length) {
   console.log('All videos are up to date. Use --force to render again.');
@@ -108,18 +131,20 @@ mkdirSync(outDir, { recursive: true });
 console.log('Linting compositions...');
 hyperframes('lint', '--include-unmounted');
 
+const renderArgs = (id, out) => (id === SHOWREEL ? ['render', '-o', out] : ['render', '-c', sourceOf(id), '-o', out]);
+
 for (const id of ids) {
   if (draft) {
     const out = join(renderDir, `${id}.draft.mp4`);
     console.log(`\n[${id}] draft render`);
-    hyperframes('render', '-c', `compositions/${id}.html`, '-o', out, '--quality', 'draft');
+    hyperframes(...renderArgs(id, out), '--quality', 'draft');
     console.log(`[${id}] draft: ${out}`);
     continue;
   }
 
   console.log(`\n[${id}] rendering`);
   const master = join(renderDir, `${id}.mp4`);
-  hyperframes('render', '-c', `compositions/${id}.html`, '-o', master);
+  hyperframes(...renderArgs(id, master));
 
   console.log(`[${id}] encoding for the web`);
   ffmpeg(
@@ -135,18 +160,19 @@ for (const id of ids) {
     join(outDir, `${id}.jpg`),
   );
 
+  const [warnBytes, maxBytes] = budget(id);
   const bytes = statSync(join(outDir, `${id}.mp4`)).size;
-  if (bytes > MAX_BYTES) {
-    console.error(`[${id}] ${mb(bytes)} is over the ${mb(MAX_BYTES)} limit. Shorten the composition or simplify it.`);
+  if (bytes > maxBytes) {
+    console.error(`[${id}] ${mb(bytes)} is over the ${mb(maxBytes)} limit. Shorten the composition or simplify it.`);
     process.exitCode = 1;
     rmSync(join(outDir, `${id}.mp4`)); // never leave an oversized file to be committed
     rmSync(join(outDir, `${id}.jpg`));
     continue; // not cached, so the next run tries again
   }
-  if (bytes > WARN_BYTES) console.warn(`[${id}] warning: ${mb(bytes)} is over the ${mb(WARN_BYTES)} target.`);
+  if (bytes > warnBytes) console.warn(`[${id}] warning: ${mb(bytes)} is over the ${mb(warnBytes)} target.`);
   else console.log(`[${id}] ${mb(bytes)}`);
 
-  cache[id] = hashOf(id);
+  cache[id] = currentHash(id);
   writeFileSync(cachePath, JSON.stringify(cache, null, 2) + '\n');
 }
 

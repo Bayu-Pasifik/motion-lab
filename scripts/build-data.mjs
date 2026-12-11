@@ -103,7 +103,8 @@ const cachePath = join(root, 'video', '.render-cache.json');
 const renderCache = existsSync(cachePath) ? JSON.parse(readFileSync(cachePath, 'utf8')) : {};
 const listIds = (dir, ext) =>
   existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(ext)).map((f) => f.slice(0, -ext.length)).sort() : [];
-const rendered = listIds(videoOut, '.mp4');
+// showreel.mp4 is rendered from video/index.html and is not an effect video.
+const rendered = listIds(videoOut, '.mp4').filter((id) => id !== 'showreel');
 const compositions = listIds(compDir, '.html');
 const WEB_WIDTH = 1280;
 
@@ -135,3 +136,21 @@ for (const id of compositions) {
 writeFileSync(join(root, 'src', 'data', 'videos.json'), JSON.stringify(videos, null, 2));
 const totalMb = (videos.reduce((s, v) => s + v.bytes, 0) / 1024 / 1024).toFixed(2);
 console.log(`videos.json: ${videos.length} videos, ${totalMb} MB`);
+
+// Showreel manifest: null until it is rendered, so the home page can skip it.
+const reelPath = join(videoOut, 'showreel.mp4');
+let showreel = null;
+if (existsSync(reelPath)) {
+  const html = readFileSync(join(root, 'video', 'index.html'), 'utf8');
+  const duration = Number(html.match(/data-composition-id="showreel"[^>]*data-duration="([\d.]+)"/)?.[1] ?? 0);
+  showreel = {
+    duration,
+    bytes: statSync(reelPath).size,
+    width: WEB_WIDTH,
+    height: 720,
+    poster: existsSync(join(videoOut, 'showreel.jpg')),
+    v: (renderCache.showreel ?? '').slice(0, 8),
+  };
+}
+writeFileSync(join(root, 'src', 'data', 'showreel.json'), JSON.stringify(showreel, null, 2));
+console.log(`showreel.json: ${showreel ? `${showreel.duration}s, ${(showreel.bytes / 1024 / 1024).toFixed(2)} MB` : 'not rendered'}`);
