@@ -235,6 +235,8 @@ Aturan:
 
 - Timeline wajib `paused` dan didaftarkan dengan key yang sama dengan `data-composition-id` dan nama file.
 - Animasikan hanya properti visual (`transform`, `opacity`, warna, `clip-path`).
+- Untuk elemen yang muncul di tengah video, pakai `tl.set(...)` lalu `tl.to(...)`, bukan `fromTo` dengan `immediateRender: false`: saat timeline di-seek mundur melewati awal tween, `fromTo` menampilkan nilai `from`, sedangkan `set` mengembalikan keadaan sebelumnya.
+- Teks yang berganti (URL, label) diubah lewat setter properti objek proxy (`tl.set(ui, { step: 1 })`), bukan `textContent` langsung, supaya ikut kembali saat di-seek mundur.
 - Dilarang: `Math.random()` tanpa seed, `Date.now()`, `setTimeout`, `requestAnimationFrame` bebas, fetch jaringan, font atau gambar dari CDN.
 - GSAP disalin ke `video/shared/` (bukan dari CDN) supaya render tetap jalan offline.
 

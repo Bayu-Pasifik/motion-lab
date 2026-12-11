@@ -72,6 +72,15 @@
     "v": "31edbd06"
   },
   {
+    "id": "stacking-cards",
+    "duration": 8,
+    "bytes": 121387,
+    "width": 1280,
+    "height": 720,
+    "poster": true,
+    "v": "0de2edef"
+  },
+  {
     "id": "text-scramble",
     "duration": 6,
     "bytes": 95093,

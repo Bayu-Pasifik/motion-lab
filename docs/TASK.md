@@ -65,7 +65,7 @@ Urutan dari yang paling mudah. Tiap efek: tulis komposisi, preview, `npm run vid
 - [x] **T5.6** `page-transition-curtain`
 - [x] **T5.7** `magnetic-button` (`fakeCursor`)
 - [x] **T5.8** `image-trail` (`fakeCursor`, gambar lokal)
-- [ ] **T5.9** `stacking-cards` (`fakeScroll`, bingkai browser)
+- [x] **T5.9** `stacking-cards` (`fakeScroll`, bingkai browser)
 - [ ] **T5.10** `horizontal-scroll-pinned` (`fakeScroll`)
 - [ ] **T5.11** `particle-burst` (`driver` + `seeded`)
 
