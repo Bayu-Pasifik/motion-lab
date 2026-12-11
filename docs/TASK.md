@@ -66,7 +66,7 @@ Urutan dari yang paling mudah. Tiap efek: tulis komposisi, preview, `npm run vid
 - [x] **T5.7** `magnetic-button` (`fakeCursor`)
 - [x] **T5.8** `image-trail` (`fakeCursor`, gambar lokal)
 - [x] **T5.9** `stacking-cards` (`fakeScroll`, bingkai browser)
-- [ ] **T5.10** `horizontal-scroll-pinned` (`fakeScroll`)
+- [x] **T5.10** `horizontal-scroll-pinned` (`fakeScroll`)
 - [ ] **T5.11** `particle-burst` (`driver` + `seeded`)
 
 Selesai bila: 12 video ada, total `public/videos` ≤ 25 MB, tiap video ≤ 4 MB.
