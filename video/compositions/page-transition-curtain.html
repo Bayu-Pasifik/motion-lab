@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Page transition (curtain)</title>
+    <meta name="ml-poster" content="2.25" />
+    <link rel="stylesheet" href="../shared/tokens.css" />
+    <link rel="stylesheet" href="../shared/frame.css" />
+    <script src="../shared/gsap.min.js"></script>
+    <script src="../shared/helpers.js"></script>
+    <style>
+      /* Fixed geometry (no measuring at runtime): browser 1440x840 centred in the frame. */
+      .scene { padding: 0; }
+      .browser { position: absolute; left: 240px; top: 120px; }
+      .page { position: absolute; inset: 0; padding: 0 64px; }
+      .nav { height: 96px; display: flex; align-items: center; justify-content: space-between; }
+      .logo { font-weight: 800; font-size: 30px; letter-spacing: -0.03em; }
+      .logo span { color: var(--accent); }
+      .links { display: flex; }
+      .links a { width: 150px; text-align: center; font-size: 26px; color: var(--muted); text-decoration: none; }
+      .links a.on { color: var(--text); font-weight: 600; }
+      .page h2 { font-size: 150px; font-weight: 800; letter-spacing: -0.05em; line-height: 1; margin-top: 70px; }
+      .page p { font-size: 30px; color: var(--muted); margin-top: 22px; max-width: 30ch; }
+      .tiles { display: flex; gap: 24px; margin-top: 60px; }
+      .tiles i { flex: 1; height: 170px; border-radius: 20px; background: var(--line); }
+      .page.b h2 { color: var(--accent); }
+      .page.b .tiles i:nth-child(odd) { background: #2a2140; }
+      .curtain { position: absolute; inset: 0; background: var(--accent); z-index: 2; display: grid; place-content: center; }
+      .curtain b { font-size: 64px; font-weight: 800; color: var(--bg); letter-spacing: -0.03em; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="page-transition-curtain" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+      <header class="title-card">
+        <div class="mask"><p class="cat">Transisi halaman</p></div>
+        <div class="mask"><h1>Page transition</h1></div>
+      </header>
+
+      <main class="scene">
+        <div class="browser">
+          <div class="browser-bar"><i></i><i></i><i></i><span class="url">motionlab.dev/</span></div>
+          <div class="browser-view">
+            <section class="page a">
+              <nav class="nav"><span class="logo">ML<span>/</span></span><span class="links"><a class="on">Beranda</a><a>Karya</a><a>Kontak</a></span></nav>
+              <h2>Beranda</h2>
+              <p>Halaman pertama. Klik "Karya" untuk berpindah.</p>
+              <div class="tiles"><i></i><i></i><i></i></div>
+            </section>
+            <section class="page b">
+              <nav class="nav"><span class="logo">ML<span>/</span></span><span class="links"><a>Beranda</a><a class="on">Karya</a><a>Kontak</a></span></nav>
+              <h2>Karya</h2>
+              <p>Panel menutup, halaman berganti, panel terbuka.</p>
+              <div class="tiles"><i></i><i></i><i></i></div>
+            </section>
+            <div class="curtain"><b>Karya</b></div>
+          </div>
+        </div>
+        <div class="fake-cursor"></div>
+      </main>
+
+      <footer class="end-card">
+        <p class="brand">Motion<span>/</span>Lab</p>
+        <p class="id">#/efek/page-transition-curtain</p>
+      </footer>
+    </div>
+
+    <script>
+      const tl = ML.timeline('page-transition-curtain');
+      const url = ML.$('.url');
+      const label = ML.$('.curtain b');
+      // Text changes go through a setter, so seeking backwards restores them too.
+      const steps = [
+        ['motionlab.dev/', 'Karya'],
+        ['motionlab.dev/karya', 'Karya'],
+        ['motionlab.dev/karya', 'Beranda'],
+        ['motionlab.dev/', 'Beranda'],
+      ];
+      let current = 0;
+      const ui = {
+        get step() { return current; },
+        set step(v) {
+          current = Math.round(v);
+          [url.textContent, label.textContent] = steps[current];
+        },
+      };
+      ui.step = 0;
+      // Link centres in frame pixels: browser left 240 + page padding 64 + right-aligned links of 150 px.
+      // links start at 240 + 1440 - 2 (border) - 64 - 450 = 1164; view top = 120 + 2 + 56 = 178; nav centre y = 178 + 48.
+      const navY = 226;
+      const linkX = (i) => 1164 + 75 + i * 150;
+
+      ML.titleCard(tl, 0);
+      gsap.set('.page.b', { autoAlpha: 0 });
+      gsap.set('.curtain', { yPercent: 100 });
+
+      // Cursor goes to "Karya" and clicks.
+      ML.fakeCursor(tl, '.fake-cursor', [
+        { x: 900, y: 760 },
+        { x: linkX(1) - 10, y: navY + 4, dur: 0.6 },
+        { x: linkX(1) - 10, y: navY + 4, dur: 1.5 }, // rests on "Karya" until 3.0 s
+        { x: linkX(0) - 20, y: navY + 4, dur: 0.45 }, // reaches "Beranda" at 3.45 s, clicked at 3.55 s
+      ], 0.9);
+      ML.click(tl, '.fake-cursor', 1.6);
+
+      // Transition 1: curtain covers, page swaps under it, curtain leaves upward.
+      tl.to('.curtain', { yPercent: 0, duration: 0.5, ease: 'power3.inOut' }, 1.7);
+      tl.set('.page.a', { autoAlpha: 0 }, 2.2);
+      tl.set('.page.b', { autoAlpha: 1 }, 2.2);
+      tl.set(ui, { step: 1 }, 2.2);
+      tl.to('.curtain', { yPercent: -100, duration: 0.55, ease: 'power3.inOut' }, 2.35);
+      tl.fromTo('.page.b h2, .page.b p, .page.b .tiles', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out', stagger: 0.06, immediateRender: false }, 2.55);
+
+      // Transition 2: back to "Beranda", the curtain enters from the bottom again.
+      ML.click(tl, '.fake-cursor', 3.55);
+      tl.set('.curtain', { yPercent: 100 }, 3.6);
+      tl.set(ui, { step: 2 }, 3.6);
+      tl.to('.curtain', { yPercent: 0, duration: 0.5, ease: 'power3.inOut' }, 3.65);
+      tl.set('.page.b', { autoAlpha: 0 }, 4.15);
+      tl.set('.page.a', { autoAlpha: 1 }, 4.15);
+      tl.set(ui, { step: 3 }, 4.15);
+      tl.to('.curtain', { yPercent: -100, duration: 0.55, ease: 'power3.inOut' }, 4.3);
+      tl.fromTo('.page.a h2, .page.a p, .page.a .tiles', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out', stagger: 0.06, immediateRender: false }, 4.5);
+
+      ML.endCard(tl, 5.2);
+    </script>
+  </body>
+</html>

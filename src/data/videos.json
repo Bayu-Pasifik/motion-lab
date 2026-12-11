@@ -45,6 +45,15 @@
     "v": "3bfbe1d8"
   },
   {
+    "id": "page-transition-curtain",
+    "duration": 6,
+    "bytes": 95365,
+    "width": 1280,
+    "height": 720,
+    "poster": true,
+    "v": "927edc95"
+  },
+  {
     "id": "text-scramble",
     "duration": 6,
     "bytes": 95093,
