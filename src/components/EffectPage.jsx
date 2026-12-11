@@ -8,6 +8,7 @@ import {
   describePerf,
   effectById,
   effects,
+  mobileKey,
 } from '../lib.js';
 import { demoFor } from '../demos/index.jsx';
 import { PerfBadge, MobileBadge } from './Badge.jsx';
@@ -16,6 +17,8 @@ import StageTabs from '../video/StageTabs.jsx';
 import VideoPlayer from '../video/VideoPlayer.jsx';
 import SourceViewer from '../video/SourceViewer.jsx';
 import { formatBytes, formatDuration, hasVideo, videoFor } from '../video/index.js';
+
+const isTouch = typeof window !== 'undefined' && window.matchMedia('(hover: none)').matches;
 
 class DemoBoundary extends Component {
   state = { failed: false };
@@ -44,11 +47,14 @@ export default function EffectPage() {
   const Demo = demoFor(e.id);
   const withVideo = hasVideo(e.id);
   const video = videoFor(e.id);
-  const tab = withVideo && params.get('v') === 'video' ? 'video' : 'live';
+  // Mouse-only effects cannot be tried on a touch screen, so their video opens first there.
+  const defaultTab = withVideo && mobileKey(e.mobile) === 'Desktop only' && isTouch ? 'video' : 'live';
+  const asked = params.get('v');
+  const tab = withVideo && (asked === 'video' || asked === 'live') ? asked : defaultTab;
   const setTab = (t) => {
     const next = new URLSearchParams(params);
-    if (t === 'video') next.set('v', 'video');
-    else next.delete('v');
+    if (t === defaultTab) next.delete('v');
+    else next.set('v', t);
     setParams(next, { replace: true });
   };
   const tabs = [
