@@ -13,6 +13,7 @@ import { PerfBadge, MobileBadge } from './Badge.jsx';
 import CopyButton from './CopyButton.jsx';
 import StageTabs from '../video/StageTabs.jsx';
 import VideoPlayer from '../video/VideoPlayer.jsx';
+import SourceViewer from '../video/SourceViewer.jsx';
 import { formatBytes, formatDuration, hasVideo, videoFor } from '../video/index.js';
 
 class DemoBoundary extends Component {
@@ -108,6 +109,8 @@ export default function EffectPage() {
           </div>
         )}
       </section>
+
+      {withVideo && <SourceViewer key={e.id} id={e.id} />}
 
       <dl className="facts">
         <div>
