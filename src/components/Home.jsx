@@ -5,6 +5,7 @@ import { useGSAP } from '@gsap/react';
 import { categories, effects, PERF, MOBILE, mobileKey, prefersReducedMotion } from '../lib.js';
 import { hasDemo } from '../demos/index.jsx';
 import { PerfBadge, MobileBadge } from './Badge.jsx';
+import { hasVideo } from '../video/index.js';
 
 gsap.registerPlugin(useGSAP);
 
@@ -133,7 +134,15 @@ export default function Home() {
               <Link to={`/efek/${e.id}`} className="card">
                 <div className="card-top">
                   <span className="cat">{categories.find((c) => c.slug === e.category)?.name}</span>
-                  {hasDemo(e.id) && <span className="live">● demo</span>}
+                  <span className="card-flags">
+                    {hasDemo(e.id) && <span className="live">● demo</span>}
+                    {hasVideo(e.id) && (
+                      <span className="has-video" title="Ada video">
+                        <span aria-hidden="true">▶</span>
+                        <span className="sr"> ada video</span>
+                      </span>
+                    )}
+                  </span>
                 </div>
                 <h2>{e.name}</h2>
                 <p className="alias">{e.alias}</p>
