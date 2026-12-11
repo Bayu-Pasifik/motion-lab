@@ -16,6 +16,7 @@ export default function VideoPlayer({
   preload = 'metadata',
   restartKey = 0,
   videoRef,
+  showPlayButton = true,
   className = '',
 }) {
   const v = videoFor(id);
@@ -73,7 +74,7 @@ export default function VideoPlayer({
 
       {status === 'loading' && shouldAutoPlay && <span className="vplayer-spinner" aria-hidden="true" />}
 
-      {reduced && paused && status !== 'error' && (
+      {reduced && paused && showPlayButton && status !== 'error' && (
         <button type="button" className="vplayer-play" onClick={play} aria-label="Putar video">
           <span aria-hidden="true">▶</span>
         </button>
