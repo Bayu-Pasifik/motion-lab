@@ -12,7 +12,9 @@
       Showreel placeholder (task T6.5). Each effect lives in compositions/<effect-id>.html
       and is rendered on its own with: npx hyperframes render -c compositions/<id>.html
     -->
-    <div id="root" data-composition-id="showreel" data-start="0" data-duration="1" data-width="1920" data-height="1080"></div>
+    <div id="root" data-composition-id="showreel" data-start="0" data-duration="1" data-width="1920" data-height="1080">
+      <h1 id="showreel-title" class="clip" data-start="0" data-duration="1" style="position:absolute;inset:0;display:grid;place-items:center;font-size:120px;font-weight:800;letter-spacing:-0.04em">Motion/Lab</h1>
+    </div>
     <script>
       window.__timelines = window.__timelines || {};
       window.__timelines['showreel'] = gsap.timeline({ paused: true });
