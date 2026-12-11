@@ -81,11 +81,11 @@ Selesai bila: 12 video ada, total `public/videos` ≤ 25 MB, tiap video ≤ 4 MB
 
 ## Fase 7: QA dan rilis (± 4 jam)
 
-- [ ] **T7.1** Uji browser: Chrome, Firefox, Safari iOS (autoplay muted, `playsInline`, unduh).
-- [ ] **T7.2** Uji `prefers-reduced-motion` di beranda, halaman efek, dan galeri.
+- [x] **T7.1** Uji browser: Chrome, Firefox, Safari iOS (autoplay muted, `playsInline`, unduh). Hasil: Chromium, Firefox, dan WebKit (Playwright, Windows) memutar video, atribut unduh benar, galeri memutar maksimal 4, tanpa error console. Emulasi HP (Chromium, `isMobile`) lolos. **Belum diuji di Safari iOS asli.**
+- [x] **T7.2** Uji `prefers-reduced-motion` di beranda, halaman efek, dan galeri. Hasil: tidak ada autoplay di ketiganya; showreel menampilkan kontrol; halaman efek menampilkan tombol putar tanpa loop.
 - [ ] **T7.3** Lighthouse beranda sebelum dan sesudah: LCP dan ukuran JS awal tidak naik lebih dari 5 KB gzip. Patokan sebelum fitur video: `index-*.js` 394,31 KB, gzip 127,17 KB.
 - [ ] **T7.4** Uji jaringan lambat (Fast 3G): tidak ada request video sebelum tab Video dibuka.
-- [ ] **T7.5** Uji keyboard: tab, panel source, tombol unduh, kartu galeri.
+- [x] **T7.5** Uji keyboard: tab, panel source, tombol unduh, kartu galeri. Hasil: urutan Tab wajar dengan fokus terlihat, panah/Home/End di tab berfungsi, panel source terbuka dengan Enter. Temuan: dua tombol bernama "Salin prompt" (sudah diperbaiki).
 - [ ] **T7.6** Perbarui `README.md`: bagian "Video" (cara menambah komposisi, `npm run video`, kebutuhan Node/FFmpeg).
 - [ ] **T7.7** Merge ke `main`; pastikan workflow Pages sukses dan video bisa diputar di URL produksi.
 
