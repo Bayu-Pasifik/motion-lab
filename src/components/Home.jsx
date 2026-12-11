@@ -34,6 +34,7 @@ export default function Home() {
   const [perf, setPerf] = useState('');
   const [mob, setMob] = useState('');
   const [demoOnly, setDemoOnly] = useState(false);
+  const [videoOnly, setVideoOnly] = useState(false);
   const hero = useRef(null);
 
   useGSAP(
@@ -58,9 +59,10 @@ export default function Home() {
         (!perf || e.perf === perf) &&
         (!mob || mobileKey(e.mobile) === mob) &&
         (!demoOnly || hasDemo(e.id)) &&
+        (!videoOnly || hasVideo(e.id)) &&
         (!needle || `${e.name} ${e.alias} ${e.how}`.toLowerCase().includes(needle)),
     );
-  }, [q, cat, perf, mob, demoOnly]);
+  }, [q, cat, perf, mob, demoOnly, videoOnly]);
 
   const demoCount = effects.filter((e) => hasDemo(e.id)).length;
   const reset = () => {
@@ -69,8 +71,9 @@ export default function Home() {
     setPerf('');
     setMob('');
     setDemoOnly(false);
+    setVideoOnly(false);
   };
-  const filtered = q || cat || perf || mob || demoOnly;
+  const filtered = q || cat || perf || mob || demoOnly || videoOnly;
 
   return (
     <>
@@ -116,6 +119,14 @@ export default function Home() {
             onClick={() => setDemoOnly(!demoOnly)}
           >
             Hanya demo hidup
+          </button>
+          <button
+            type="button"
+            className={`chip${videoOnly ? ' on' : ''}`}
+            aria-pressed={videoOnly}
+            onClick={() => setVideoOnly(!videoOnly)}
+          >
+            Ada video
           </button>
           {filtered && (
             <button type="button" className="chip reset" onClick={reset}>Reset</button>
