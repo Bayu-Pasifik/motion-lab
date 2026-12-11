@@ -81,6 +81,15 @@
     "v": "31edbd06"
   },
   {
+    "id": "particle-burst",
+    "duration": 6,
+    "bytes": 331392,
+    "width": 1280,
+    "height": 720,
+    "poster": true,
+    "v": "19dc1141"
+  },
+  {
     "id": "stacking-cards",
     "duration": 8,
     "bytes": 121387,
