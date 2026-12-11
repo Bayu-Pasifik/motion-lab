@@ -193,7 +193,7 @@ Semua efek Motion Lab dalam bentuk video. Klik untuk detail.
 ```
 
 - Frame pertama dan terakhir sama-sama latar kosong, supaya loop di web terlihat mulus.
-- Poster diambil di detik 2,5 (di tengah efek, bukan title card).
+- Poster diambil di detik 2,5 (di tengah efek, bukan title card). Bila detik itu jatuh di frame transisi, komposisi bisa menentukan waktu lain dengan `<meta name="ml-poster" content="1.9" />`.
 - Efek panjang (scroll, page transition) boleh 8 detik; `data-duration` mengikuti.
 
 ### 5.3 Kerangka komposisi
