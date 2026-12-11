@@ -1,5 +1,14 @@
 [
   {
+    "id": "card-fan",
+    "duration": 6,
+    "bytes": 101715,
+    "width": 1280,
+    "height": 720,
+    "poster": true,
+    "v": "526a7f65"
+  },
+  {
     "id": "fade",
     "duration": 6,
     "bytes": 52004,
