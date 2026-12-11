@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Fade</title>
+    <link rel="stylesheet" href="../shared/tokens.css" />
+    <link rel="stylesheet" href="../shared/frame.css" />
+    <script src="../shared/gsap.min.js"></script>
+    <script src="../shared/helpers.js"></script>
+    <style>
+      .stack { position: relative; width: 760px; height: 440px; }
+      .card {
+        position: absolute;
+        inset: 0;
+        border-radius: var(--radius);
+        border: 2px solid var(--line);
+        background: var(--panel);
+        padding: 56px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        opacity: 0;
+      }
+      .card .swatch { width: 96px; height: 96px; border-radius: 24px; background: var(--accent); }
+      .card h2 { font-size: 64px; font-weight: 700; letter-spacing: -0.03em; }
+      .card .bar { height: 18px; border-radius: 9px; background: var(--line); }
+      .card .bar.short { width: 55%; }
+      .card.b { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+      .card.b .swatch { background: var(--bg); }
+      .card.b .bar { background: rgba(14, 14, 16, 0.18); }
+
+      .readout {
+        position: absolute;
+        left: 50%;
+        bottom: 150px;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 30px;
+      }
+      .meter { width: 320px; height: 10px; border-radius: 5px; background: var(--line); overflow: hidden; }
+      .meter i { display: block; height: 100%; width: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
+      .readout b { color: var(--text); font-weight: 400; min-width: 3.2em; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="fade" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+      <header class="title-card">
+        <div class="mask"><p class="cat">Transisi dasar</p></div>
+        <div class="mask"><h1>Fade</h1></div>
+      </header>
+
+      <main class="scene">
+        <div class="stack">
+          <article class="card a">
+            <div class="swatch"></div>
+            <h2>Card A</h2>
+            <div class="bar"></div>
+            <div class="bar short"></div>
+          </article>
+          <article class="card b">
+            <div class="swatch"></div>
+            <h2>Card B</h2>
+            <div class="bar"></div>
+            <div class="bar short"></div>
+          </article>
+        </div>
+        <div class="readout">
+          <span>opacity A</span>
+          <span class="meter"><i></i></span>
+          <b class="value">0.00</b>
+        </div>
+      </main>
+
+      <footer class="end-card">
+        <p class="brand">Motion<span>/</span>Lab</p>
+        <p class="id">#/efek/fade</p>
+      </footer>
+    </div>
+
+    <script>
+      const tl = ML.timeline('fade');
+      const cardA = ML.$('.card.a');
+      const meter = ML.$('.meter i');
+      const value = ML.$('.readout .value');
+
+      ML.titleCard(tl, 0);
+
+      // 0.8 s: A fades in.
+      tl.to(cardA, { opacity: 1, duration: 1, ease: 'power2.out' }, 0.8);
+      // 2.3 s: crossfade A -> B.
+      tl.to(cardA, { opacity: 0, duration: 0.8, ease: 'power1.inOut' }, 2.3);
+      tl.to('.card.b', { opacity: 1, duration: 0.8, ease: 'power1.inOut' }, 2.3);
+      // 3.7 s: crossfade back B -> A.
+      tl.to('.card.b', { opacity: 0, duration: 0.8, ease: 'power1.inOut' }, 3.7);
+      tl.to(cardA, { opacity: 1, duration: 0.8, ease: 'power1.inOut' }, 3.7);
+
+      // The readout mirrors card A's opacity on every frame.
+      ML.driver(tl, () => {
+        const o = Number(gsap.getProperty(cardA, 'opacity'));
+        meter.style.transform = `scaleX(${o})`;
+        value.textContent = o.toFixed(2);
+      }, 0.8, 4.4);
+
+      ML.endCard(tl, 5.2);
+    </script>
+  </body>
+</html>

@@ -44,10 +44,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-#root {
-  position: relative;
-  width: var(--w);
-  height: var(--h);
-  overflow: hidden;
-  background: var(--bg);
-}
+/* No #root rule here: a sub-composition's root is merged into its host when it is
+   embedded (showreel), so a linked-stylesheet rule on #root would match nothing.
+   Layers in frame.css are positioned against the 1920x1080 body instead. */

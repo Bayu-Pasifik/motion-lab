@@ -22,9 +22,13 @@
     return tl;
   }
 
-  /** Title card: category and name slide up from a mask, then leave. Takes 0.8 s. */
+  /**
+   * Title card: category and name slide up from a mask, then leave. Takes 0.8 s.
+   * The scene stays hidden until the title is gone.
+   */
   function titleCard(tl, at = 0) {
     const lines = $$('.title-card .mask > *');
+    tl.fromTo('.scene', { opacity: 0 }, { opacity: 1, duration: 0.25, ease: 'none' }, at + 0.65);
     tl.fromTo(lines, { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: 'power4.out', stagger: 0.07 }, at);
     tl.to('.title-card', { opacity: 0, y: -40, duration: 0.25, ease: 'power2.in' }, at + 0.55);
     return at + 0.8;
@@ -38,7 +42,8 @@
     tl.to('.scene', { opacity: 0, duration: 0.2, ease: 'power1.in' }, at);
     tl.fromTo('.end-card', { opacity: 0 }, { opacity: 1, duration: 0.2, ease: 'none' }, at + 0.1);
     tl.fromTo('.end-card .brand', { y: 30 }, { y: 0, duration: 0.35, ease: 'power3.out' }, at + 0.1);
-    tl.to('.end-card', { opacity: 0, duration: 0.2, ease: 'power1.in' }, at + duration - 0.2);
+    // Ends 0.1 s early so the last few frames are pure background.
+    tl.to('.end-card', { opacity: 0, duration: 0.2, ease: 'power1.in' }, at + duration - 0.3);
     return at + duration;
   }
 
