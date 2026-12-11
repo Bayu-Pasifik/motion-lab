@@ -1,5 +1,5 @@
 import { Component, Suspense, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import {
   buildPrompt,
   categoryBySlug,
@@ -11,6 +11,9 @@ import {
 import { demoFor } from '../demos/index.jsx';
 import { PerfBadge, MobileBadge } from './Badge.jsx';
 import CopyButton from './CopyButton.jsx';
+import StageTabs from '../video/StageTabs.jsx';
+import VideoPlayer from '../video/VideoPlayer.jsx';
+import { hasVideo } from '../video/index.js';
 
 class DemoBoundary extends Component {
   state = { failed: false };
@@ -25,6 +28,7 @@ export default function EffectPage() {
   const { id } = useParams();
   const e = effectById[id];
   const [run, setRun] = useState(0);
+  const [params, setParams] = useSearchParams();
 
   if (!e) {
     return (
@@ -36,6 +40,18 @@ export default function EffectPage() {
   }
 
   const Demo = demoFor(e.id);
+  const withVideo = hasVideo(e.id);
+  const tab = withVideo && params.get('v') === 'video' ? 'video' : 'live';
+  const setTab = (t) => {
+    const next = new URLSearchParams(params);
+    if (t === 'video') next.set('v', 'video');
+    else next.delete('v');
+    setParams(next, { replace: true });
+  };
+  const tabs = [
+    { value: 'live', label: 'Demo hidup' },
+    { value: 'video', label: 'Video' },
+  ];
   const i = effects.findIndex((x) => x.id === e.id);
   const prev = effects[i - 1];
   const next = effects[i + 1];
@@ -49,23 +65,40 @@ export default function EffectPage() {
       <p className="alias">{e.alias}</p>
 
       <section className="stage-wrap" aria-label="Demo">
-        {Demo ? (
-          <>
-            <div className="stage">
-              <DemoBoundary key={run}>
-                <Suspense fallback={<p className="note center-abs">Memuat demo…</p>}>
-                  <Demo />
-                </Suspense>
-              </DemoBoundary>
-            </div>
-            <button type="button" className="btn ghost" onClick={() => setRun((n) => n + 1)}>
-              ↻ Putar ulang
-            </button>
-          </>
+        {withVideo && <StageTabs tabs={tabs} value={tab} onChange={setTab} idBase={`stage-${e.id}`} />}
+
+        {tab === 'video' ? (
+          <div
+            className="stage stage-video"
+            role="tabpanel"
+            id={`stage-${e.id}-panel-video`}
+            aria-labelledby={`stage-${e.id}-tab-video`}
+          >
+            <VideoPlayer key={e.id} id={e.id} label={e.name} restartKey={run} />
+          </div>
+        ) : Demo ? (
+          <div
+            className="stage"
+            {...(withVideo && { role: 'tabpanel', id: `stage-${e.id}-panel-live`, 'aria-labelledby': `stage-${e.id}-tab-live` })}
+          >
+            <DemoBoundary key={run}>
+              <Suspense fallback={<p className="note center-abs">Memuat demo…</p>}>
+                <Demo />
+              </Suspense>
+            </DemoBoundary>
+          </div>
         ) : (
           <div className="stage empty-stage">
             <p>Demo untuk efek ini belum dibuat.</p>
             <small>Status di katalog: {e.status}</small>
+          </div>
+        )}
+
+        {(tab === 'video' || Demo) && (
+          <div className="stage-actions">
+            <button type="button" className="btn ghost" onClick={() => setRun((n) => n + 1)}>
+              ↻ Putar ulang
+            </button>
           </div>
         )}
       </section>
