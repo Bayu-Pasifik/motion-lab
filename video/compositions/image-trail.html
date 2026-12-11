@@ -110,7 +110,7 @@
         el.style.zIndex = String(n);
         trail.appendChild(el);
         const rot = ((n * 37) % 24) - 12;
-        tl.set(el, { x: p.x, y: p.y, rotation: rot }, 0);
+        gsap.set(el, { x: p.x, y: p.y, rotation: rot }); // placed at build time, hidden until spawned
         // set + to (not fromTo): a set restores the previous state when seeking backwards.
         tl.set(el, { opacity: 1, scale: 0.4 }, t);
         tl.to(el, { scale: 1, duration: 0.35, ease: 'back.out(2)' }, t);

@@ -2,109 +2,109 @@
   {
     "id": "card-fan",
     "duration": 6,
-    "bytes": 101715,
+    "bytes": 102315,
     "width": 1280,
     "height": 720,
     "poster": true,
-    "v": "526a7f65"
+    "v": "d759b208"
   },
   {
     "id": "fade",
     "duration": 6,
-    "bytes": 52004,
+    "bytes": 51743,
     "width": 1280,
     "height": 720,
     "poster": true,
-    "v": "3d21f31b"
+    "v": "0d78773c"
   },
   {
     "id": "flip-3d",
     "duration": 6,
-    "bytes": 100873,
+    "bytes": 100695,
     "width": 1280,
     "height": 720,
     "poster": true,
-    "v": "bbed74d3"
+    "v": "c45b68d1"
   },
   {
     "id": "horizontal-scroll-pinned",
     "duration": 8,
-    "bytes": 148631,
+    "bytes": 153216,
     "width": 1280,
     "height": 720,
     "poster": true,
-    "v": "d28b6db3"
+    "v": "dbfa0c4e"
   },
   {
     "id": "image-trail",
     "duration": 6,
-    "bytes": 131818,
+    "bytes": 131706,
     "width": 1280,
     "height": 720,
     "poster": true,
-    "v": "49399fc8"
+    "v": "01f27582"
   },
   {
     "id": "kinetic-typography",
     "duration": 6,
-    "bytes": 169979,
+    "bytes": 167937,
     "width": 1280,
     "height": 720,
     "poster": true,
-    "v": "beb0ba00"
+    "v": "a5be12a7"
   },
   {
     "id": "magnetic-button",
     "duration": 6,
-    "bytes": 75260,
+    "bytes": 75719,
     "width": 1280,
     "height": 720,
     "poster": true,
-    "v": "a7420b23"
+    "v": "80fb2577"
   },
   {
     "id": "number-count-up",
     "duration": 6,
-    "bytes": 78708,
+    "bytes": 77879,
     "width": 1280,
     "height": 720,
     "poster": true,
-    "v": "3bfbe1d8"
+    "v": "3dbc7fd4"
   },
   {
     "id": "page-transition-curtain",
     "duration": 6,
-    "bytes": 94673,
+    "bytes": 94803,
     "width": 1280,
     "height": 720,
     "poster": true,
-    "v": "31edbd06"
+    "v": "ed7c17b7"
   },
   {
     "id": "particle-burst",
     "duration": 6,
-    "bytes": 331392,
+    "bytes": 330447,
     "width": 1280,
     "height": 720,
     "poster": true,
-    "v": "19dc1141"
+    "v": "fe0ad316"
   },
   {
     "id": "stacking-cards",
     "duration": 8,
-    "bytes": 121387,
+    "bytes": 116324,
     "width": 1280,
     "height": 720,
     "poster": true,
-    "v": "0de2edef"
+    "v": "dc539b8d"
   },
   {
     "id": "text-scramble",
     "duration": 6,
-    "bytes": 95093,
+    "bytes": 95019,
     "width": 1280,
     "height": 720,
     "poster": true,
-    "v": "2170d495"
+    "v": "de4209f8"
   }
 ]

@@ -7,8 +7,8 @@
  *
  * Rules kept here on purpose:
  * - no Math.random (use ML.seeded), no Date.now, no setTimeout, no requestAnimationFrame;
- * - per-frame drawing goes through ML.driver, which uses a property setter instead of an
- *   onUpdate callback, so it also runs when the timeline is seeked with events suppressed.
+ * - per-frame drawing goes through ML.driver, which runs after each render of the root
+ *   timeline (not as a tween), so it sees final values whatever the seek direction.
  */
 (function () {
   const $ = (sel, root = document) => (typeof sel === 'string' ? root.querySelector(sel) : sel);
@@ -48,17 +48,42 @@
   }
 
   /**
-   * Calls draw(progress 0..1) on every rendered frame between at and at + duration.
-   * Seek-safe: GSAP writes the tweened value through the setter on every render.
+   * Calls draw(progress 0..1) after every seek or render of the root timeline, with progress
+   * clamped to [at, at + duration] and computed from the timeline's own time.
+   *
+   * Why not a tween with onUpdate or a setter: when GSAP seeks backwards it renders a
+   * timeline's children in reverse order, so a tween that reads other tweens' values
+   * (cursor position, a counter, an opacity) would run before they update and read
+   * stale values. Running after the whole render makes every frame independent of the
+   * seek direction and history. One driver per element: they all run on every frame.
    */
   function driver(tl, draw, at, duration, ease = 'none') {
-    let value = 0;
-    const proxy = {
-      get p() { return value; },
-      set p(v) { value = v; draw(v); },
-    };
-    draw(0);
-    tl.fromTo(proxy, { p: 0 }, { p: 1, duration, ease, immediateRender: false }, at);
+    const e = gsap.parseEase(ease);
+    if (!tl._mlDrivers) {
+      tl._mlDrivers = [];
+      // HyperFrames seeks through totalTime() and renders children directly, GSAP
+      // playback goes through render(): wrap all entry points and draw once, when the
+      // outermost call returns.
+      let depth = 0;
+      const drawAll = () => {
+        const t = tl.time();
+        for (const d of tl._mlDrivers) d.draw(d.ease(Math.min(1, Math.max(0, (t - d.at) / d.duration))));
+      };
+      for (const name of ['render', 'totalTime', 'seek', 'progress', 'totalProgress', 'time']) {
+        const original = tl[name];
+        tl[name] = function (...args) {
+          if (!args.length) return original.call(this); // getter
+          depth++;
+          try {
+            return original.apply(this, args);
+          } finally {
+            if (--depth === 0) drawAll();
+          }
+        };
+      }
+    }
+    tl._mlDrivers.push({ draw, at, duration, ease: e });
+    draw(e(0));
     return at + duration;
   }
 
@@ -69,7 +94,7 @@
   function fakeCursor(tl, el, points, at) {
     const cursor = $(el);
     const [first, ...rest] = points;
-    tl.set(cursor, { x: first.x, y: first.y }, 0);
+    gsap.set(cursor, { x: first.x, y: first.y }); // at build time: a set at t=0 is skipped by a first seek(0)
     tl.fromTo(cursor, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: 'none', immediateRender: false }, at);
     let t = at + (first.hold || 0);
     for (const p of rest) {
@@ -94,6 +119,7 @@
   /** Click feedback: the cursor dips and an accent ring expands. */
   function click(tl, el, at) {
     const c = $(el);
+    gsap.set(c, { '--ring': 0, '--ring-scale': 0.4 }); // same resting state before any seek
     tl.to(c, { scale: 0.85, duration: 0.08, ease: 'power1.out', transformOrigin: '0 0' }, at);
     tl.to(c, { scale: 1, duration: 0.18, ease: 'power2.out' }, at + 0.08);
     tl.fromTo(c, { '--ring': 1, '--ring-scale': 0.4 }, { '--ring': 0, '--ring-scale': 1.6, duration: 0.45, ease: 'power2.out', immediateRender: false }, at);
