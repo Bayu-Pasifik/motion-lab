@@ -109,7 +109,9 @@
       tl.set('.page.b', { autoAlpha: 1 }, 2.2);
       tl.set(ui, { step: 1 }, 2.2);
       tl.to('.curtain', { yPercent: -100, duration: 0.55, ease: 'power3.inOut' }, 2.35);
-      tl.fromTo('.page.b h2, .page.b p, .page.b .tiles', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out', stagger: 0.06, immediateRender: false }, 2.55);
+      // set + to (not fromTo): a set restores the previous state when seeking backwards.
+      tl.set('.page.b h2, .page.b p, .page.b .tiles', { y: 40, opacity: 0 }, 2.2);
+      tl.to('.page.b h2, .page.b p, .page.b .tiles', { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out', stagger: 0.06 }, 2.55);
 
       // Transition 2: back to "Beranda", the curtain enters from the bottom again.
       ML.click(tl, '.fake-cursor', 3.55);
@@ -120,7 +122,8 @@
       tl.set('.page.a', { autoAlpha: 1 }, 4.15);
       tl.set(ui, { step: 3 }, 4.15);
       tl.to('.curtain', { yPercent: -100, duration: 0.55, ease: 'power3.inOut' }, 4.3);
-      tl.fromTo('.page.a h2, .page.a p, .page.a .tiles', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out', stagger: 0.06, immediateRender: false }, 4.5);
+      tl.set('.page.a h2, .page.a p, .page.a .tiles', { y: 40, opacity: 0 }, 4.15);
+      tl.to('.page.a h2, .page.a p, .page.a .tiles', { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out', stagger: 0.06 }, 4.5);
 
       ML.endCard(tl, 5.2);
     </script>

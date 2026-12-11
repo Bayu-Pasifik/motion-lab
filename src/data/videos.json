@@ -27,6 +27,15 @@
     "v": "bbed74d3"
   },
   {
+    "id": "image-trail",
+    "duration": 6,
+    "bytes": 131818,
+    "width": 1280,
+    "height": 720,
+    "poster": true,
+    "v": "49399fc8"
+  },
+  {
     "id": "kinetic-typography",
     "duration": 6,
     "bytes": 169979,
@@ -56,11 +65,11 @@
   {
     "id": "page-transition-curtain",
     "duration": 6,
-    "bytes": 95365,
+    "bytes": 94673,
     "width": 1280,
     "height": 720,
     "poster": true,
-    "v": "927edc95"
+    "v": "31edbd06"
   },
   {
     "id": "text-scramble",
